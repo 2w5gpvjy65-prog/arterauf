@@ -92,7 +92,13 @@ Det här repot är en webbsida som **Elevora UF** bygger åt en kund. Varje kund
   - **Klase**, en ljusstake byggd av små lerkulor runt en hållare, blank svart glasyr, med ett A i guld under foten.
 - **Tjänst och pris:** Webbshop, UF-pris 1 200 kr. Sidan är också Elevoras visningsexempel.
 - **Domän:** _[domän.se saknas]_ · registrar: _[ ]_
-- **Stil (ny sida nov 2026, den gamla med pastellfat och bordsfoton är borttagen):**
+- **Varumärket (från Instagram @arterauf, 30 nov 2026):**
+  - Loggan: en illustrerad kavel som rullar ut en lerplatta, "ARTERA" i en klassisk antikva med glesa versaler och "— UF —" under. Färger: grädde `#EEE8DC`, lera `#D2BFAF`/`#C1AB97`, text gråbrun (ca `#6E5A4A`), kaveln i ljust trä. Bara profilbilden (150 px) finns; be kunden om originalfilen.
+  - Känslan: varmt och mysigt, levande ljus, jul. Fotona: julmarknad på en röd vävd duk med granris, tända ljus i ljusstakarna, kvällsljus hemma vid datorn, höstlöv och en grön blommig duk när prototyperna visades. Emojis i texterna: 🤎 ❣️ 🎅🏼. Tonen är glad och rak ("vi").
+  - Sortimentet är större än två föremål: stjärnskålar (svart, oxblodsröd, korallrosa, gräddvit med guldränder, sebra, vit med svarta prickar), blomformade ljusfat i sebra, ljusstakar av kulor (Klase, även små), hjärtan med vita prickar (julpynt) och dalahästar.
+  - Prislistan på julmarknaden (nov 2026): Stor 149 kr, Liten 89 kr, Julpynt stor 39 kr, Julpynt litet 29 kr. De säljer också på Vinted (Artera_uf) och via DM. Prislistan är rosa med rubrik i skrivstil.
+  - Användaren om den gråvita galleristilen (30 nov): "livlös helt utan någon färg", och 3D-formerna var inte lika de riktiga. Sidans färg och värme ska komma från Instagram och glasyrerna, inte från ett neutralt skelett.
+- **Stil (ny sida nov 2026, den gamla med pastellfat och bordsfoton är borttagen; görs om efter Instagram, se ovan):**
   - Riktning: lugn och svartvit, som ett galleri. Föremålen är själva färgen (svart och vitt). Ingen accentfärg, inga gradienter och inga rundade kort.
   - Färger (CSS-variabler i `css/style.css`): vägg `#EEECE7` (bakgrund), yta `#E3E0D9` (bakom foton och 3D på produktsidan), svart `#151311` (text, knappar, den mörka delen "Vänd på den"), dämpad `#5E5952`, linjer `rgba(21,19,17,.16)`, ljus `#F3F1EC` (text på svart).
   - Typsnitt: **Switzer** (Fontshare, gratis även kommersiellt, licensen `fonts/Switzer-licens-FFL.txt`), självhostat i `fonts/` (400, 500, 600). Stora, tunga rubriker med tät spärrning, lugn brödtext.

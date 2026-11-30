@@ -1,17 +1,23 @@
-/* Artera UF: svart och vitt som keramiken själv. Ljus gallerivägg, svart text, föremålen är det enda som syns.
-   Typsnitt: Switzer (Fontshare, egen kopia i /fonts, licens i fonts/Switzer-licens-FFL.txt). */
+/* Artera UF: varmt som deras Instagram. Grädde och lera från loggan, brun text, och den röda vävda duken
+   från julmarknaden i toppen. Glasyrerna (svart, sebra, guld) står för resten.
+   Typsnitt: Fraunces för rubriker (OFL, fonts/Fraunces-licens-OFL.txt) och Switzer för text
+   (Fontshare, fonts/Switzer-licens-FFL.txt). */
 
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
 
 :root {
-  --vagg: #EEECE7;      /* sidans bakgrund, som en ljus vägg */
-  --yta: #E3E0D9;       /* bakom foton och 3D på produktsidan */
-  --svart: #151311;     /* text, knappar, den mörka delen */
-  --dampad: #5E5952;    /* sekundär text */
-  --linje: rgba(21, 19, 17, .16);
-  --ljus: #F3F1EC;      /* text på svart */
+  --vagg: #F3ECE1;      /* sidans bakgrund: grädden i loggan */
+  --yta: #E7DCCD;       /* bakom foton och 3D på produktsidan: leran i loggan */
+  --svart: #33241B;     /* text, knappar och den mörka delen: mörkbrunt, inte svart */
+  --dampad: #74614F;    /* sekundär text */
+  --linje: rgba(51, 36, 27, .17);
+  --ljus: #F8F1E6;      /* text på mörkt och på rött */
+  --rod: #981B20;       /* den röda vävda duken från julmarknaden */
+  --rod-mork: #7C1419;
+  --rubrik: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sida: clamp(20px, 3.4vw, 48px);
   --max: 1440px;
   --huvud: 64px;
@@ -34,7 +40,8 @@ button { font: inherit; color: inherit; }
 ::selection { background: var(--svart); color: var(--ljus); }
 :focus-visible { outline: 2px solid var(--svart); outline-offset: 3px; }
 h1, h2, h3 { margin: 0; font-weight: 600; }
-h2 { font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.6rem); line-height: 1; letter-spacing: -.035em; }
+h1, h2 { font-family: var(--rubrik); font-optical-sizing: auto; }
+h2 { font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.6rem); line-height: 1.02; letter-spacing: -.025em; }
 h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
 p { margin: 0; }
 .dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -60,11 +67,14 @@ p { margin: 0; }
 
 /* ---------- Sidhuvud ---------- */
 .huvud { position: sticky; top: 0; z-index: 40; height: var(--huvud); background: transparent; transition: background .25s, box-shadow .25s; }
-.huvud.is-scrollad { background: rgba(238, 236, 231, .94); box-shadow: 0 1px 0 var(--linje); }
+.huvud.is-scrollad { background: rgba(243, 236, 225, .95); box-shadow: 0 1px 0 var(--linje); }
+/* över den röda toppen är menyn ljus */
+body:has(.hero) .huvud:not(.is-scrollad) { color: var(--ljus); }
+body:has(.hero) .huvud:not(.is-scrollad):has(.meny.is-oppen) { color: var(--svart); }
 .huvud__inre { max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 var(--sida); display: flex; align-items: center; gap: 24px; }
 .logga { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
 .logga__tecken { width: 34px; height: 34px; }
-.logga__ord { font-weight: 600; font-size: 1.375rem; letter-spacing: -.04em; }
+.logga__ord { font-family: var(--rubrik); font-weight: 600; font-size: 1.125rem; letter-spacing: .2em; text-transform: uppercase; }
 .meny { display: flex; align-items: center; gap: 30px; }
 .meny a, .meny__vagn { text-decoration: none; font-size: .9375rem; font-weight: 500; background: none; border: 0; padding: 6px 0; cursor: pointer; position: relative; }
 .meny a::after, .meny__vagn::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s var(--mjuk); }
@@ -89,21 +99,35 @@ p { margin: 0; }
 
 /* ---------- Toppen ---------- */
 .hero {
-  position: relative; max-width: var(--max); margin: calc(var(--huvud) * -1) auto 0; padding: 0 var(--sida);
+  position: relative; isolation: isolate; color: var(--ljus);
+  /* duken går kant i kant, innehållet håller samma bredd som resten av sidan */
+  --kant: max(var(--sida), calc((100% - var(--max)) / 2 + var(--sida)));
+  margin: calc(var(--huvud) * -1) 0 0; padding: 0 var(--kant);
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto auto 1fr;
   grid-template-areas: ". scen" "rubrik scen" "text scen" ". scen";
-  min-height: min(86svh, 820px); column-gap: 24px;
+  min-height: min(90svh, 860px); column-gap: 24px;
+}
+/* duken: rött med en fin vävd struktur, som på marknadsbordet */
+.hero::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background-color: var(--rod);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(50, 0, 6, .11) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(255, 200, 190, .04) 0 1px, transparent 1px 3px);
 }
 .hero__rubrik {
   grid-area: rubrik; position: relative; z-index: 2;
-  font-size: clamp(2.9rem, 1rem + 5.1vw, 6.4rem); line-height: .93; letter-spacing: -.05em;
-  padding-top: var(--huvud); max-width: 8.6em; margin-right: -10vw;
+  font-size: clamp(2.9rem, 1rem + 4.6vw, 5.9rem); line-height: 1; letter-spacing: -.03em;
+  padding-top: var(--huvud); max-width: 8.4em; margin-right: -6vw;
 }
 .hero__text { grid-area: text; position: relative; z-index: 2; padding: 32px 0 0; max-width: 30em; }
-.hero__text p { color: var(--dampad); font-size: 1.125rem; max-width: 27em; }
+.hero__text p { color: rgba(248, 241, 230, .82); font-size: 1.125rem; max-width: 27em; }
+.hero .knapp { background: var(--ljus); border-color: var(--ljus); color: var(--rod-mork); }
+.hero .knapp:hover { background: #fff; }
+.hero :focus-visible { outline-color: var(--ljus); }
 .hero__knappar { display: flex; align-items: center; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
 .hero__scen { grid-area: scen; position: relative; min-height: 520px; margin: calc(var(--huvud) + 8px) calc(var(--sida) * -1) 0 0; } /* under menyn, så att etiketterna inte krockar med den */
-.hero__tips { position: absolute; right: var(--sida); bottom: 28px; font-size: .8125rem; color: var(--dampad); }
+.hero__tips { position: absolute; right: var(--kant); bottom: 28px; font-size: .8125rem; color: rgba(248, 241, 230, .7); }
 @media (pointer: coarse) { .hero__tips { display: none; } }
 
 /* 3D-scenen och stillbilden under den */
@@ -126,6 +150,13 @@ p { margin: 0; }
 .etikett::after { content: ''; width: 1px; height: 26px; margin-top: 8px; background: var(--svart); opacity: .5; }
 .etikett:hover span:first-child { text-decoration: underline; text-underline-offset: .25em; }
 .etikett.is-placerad { opacity: 1; }
+.hero .etikett span:last-child { color: rgba(248, 241, 230, .75); }
+.hero .etikett::after { background: var(--ljus); }
+/* bredvid föremålet: strecket pekar in mot det */
+.etikett--sida { transform: translate(14px, -50%); flex-direction: row-reverse; align-items: center; gap: 12px; text-align: left; }
+.etikett--sida::after { width: 34px; height: 1px; margin: 0; }
+.etikett--sida span { display: block; }
+.etikett--sida .etikett__namn { display: flex; flex-direction: column; gap: 2px; }
 
 @media (max-width: 899px) {
   .hero {
@@ -133,11 +164,12 @@ p { margin: 0; }
     min-height: 0; padding-top: var(--huvud);
   }
   .hero__rubrik { padding-top: 28px; margin-right: 0; font-size: clamp(2.75rem, 11.6vw, 4.4rem); }
-  .hero__scen { min-height: 0; height: clamp(300px, 86vw, 540px); margin: 24px calc(var(--sida) * -1) 0; }
+  .hero__scen { min-height: 0; height: clamp(340px, 100vw, 560px); margin: 16px calc(var(--sida) * -1) 0; }
   .hero__text { padding: 8px 0 56px; }
   .hero__text p { font-size: 1.0625rem; }
   .etikett { font-size: .8125rem; }
   .etikett::after { height: 18px; margin-top: 6px; }
+  .etikett--sida::after { width: 18px; height: 1px; margin: 0; }
 }
 
 /* ---------- Sektioner ---------- */

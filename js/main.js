@@ -32,7 +32,7 @@ if (document.body.hasAttribute('data-rensa-kundvagn')) {
 
 // 3D laddas efter att sidan visats, så att text och bilder kommer först
 if (document.querySelector('[data-stage]:not([data-stage-vanta])')) {
-  const ladda = () => import('./form3d.js?v=2').catch(() => {});
+  const ladda = () => import('./form3d.js?v=3').catch(() => {});
   if (document.readyState === 'complete') setTimeout(ladda, 60);
   else window.addEventListener('load', () => setTimeout(ladda, 60), { once: true });
 }

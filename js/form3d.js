@@ -5,7 +5,7 @@
 // Sidan visar en stillbild (img/3d/*.webp) tills 3D:n är igång, och behåller den om WebGL saknas.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BufferGeometry, BufferAttribute, MeshPhysicalMaterial,
-  MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, LatheGeometry, DirectionalLight, Color, Vector2,
+  MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, LatheGeometry, DirectionalLight, PointLight, Color, Vector2,
   Vector3, PMREMGenerator, CanvasTexture, NeutralToneMapping, PCFShadowMap, BackSide,
 } from './vendor/three.js';
 
@@ -24,10 +24,10 @@ const STILL = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---------- Glasyrerna ----------
 // Blank glasyr. Telefoner får ingen clearcoat (ett extra ljuslager som kostar mycket på äldre iPhones).
-function glasyr(color) {
+function glasyr(color, rough = 0.2) {
   return new MeshPhysicalMaterial({
-    color, roughness: LOWQ ? 0.16 : 0.2, metalness: 0,
-    clearcoat: LOWQ ? 0 : 1, clearcoatRoughness: 0.05, envMapIntensity: 1,
+    color, roughness: LOWQ ? rough - 0.04 : rough, metalness: 0,
+    clearcoat: LOWQ ? 0 : 1, clearcoatRoughness: 0.08, envMapIntensity: 1,
   });
 }
 // Ambient occlusion per hörn (aAO): veck, insidan av skålen och springorna mellan kulorna blir mörkare,
@@ -187,92 +187,131 @@ function orientera(idx, pos, nor) {
 }
 
 // ---------- Klase ----------
-function klot(r, sx, sy, sz, cx, cy, cz, seg, fas) { // en lite tillplattad och knölig kula, rullad för hand
-  const W = seg, H = Math.round(seg * 0.62), p = [], n = [], idx = [];
-  for (let y = 0; y <= H; y++) {
-    const v = y / H, ph = v * Math.PI;
-    for (let x = 0; x <= W; x++) {
-      const th = x / W * TAU, nx = Math.sin(ph) * Math.cos(th), ny = Math.cos(ph), nz = Math.sin(ph) * Math.sin(th);
-      const k = 1 + 0.035 * Math.sin(2.3 * nx + fas) * Math.sin(1.9 * ny + fas * 1.7) + 0.02 * Math.sin(3.1 * nz + fas * 0.6);
-      p.push(cx + r * sx * nx * k, cy + r * sy * ny * k, cz + r * sz * nz * k);
-      const l = Math.hypot(nx / sx, ny / sy, nz / sz);
-      n.push(nx / sx / l, ny / sy / l, nz / sz / l);
+// Efter fotona: en låg, bred "puck" av lerkulor som smält ihop (ungefär 3:1). Två varv kulor bildar en nästan
+// lodrät sida, två varv till ligger ovanpå runt ett brett hål för ljuset. Kulorna är ungefär lika stora,
+// lite tillplattade och knöliga. Formen räknas fram som ett avståndsfält där kulorna smälter ihop mjukt
+// (som lera som tryckts ihop), och ytan plockas ut med "surface nets".
+function brus(x, y, z) { // mjukt värdebrus i [-1, 1]
+  const fl = Math.floor, i = fl(x), j = fl(y), k = fl(z), u = x - i, v = y - j, w = z - k;
+  const hs = (a, b, c) => { let t = Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 2147483647); t = Math.imul(t ^ t >>> 13, 1274126177); return ((t ^ t >>> 16) >>> 0) / 2147483648 - 1; };
+  const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v), sw = w * w * (3 - 2 * w);
+  return lerp(lerp(lerp(hs(i, j, k), hs(i + 1, j, k), su), lerp(hs(i, j + 1, k), hs(i + 1, j + 1, k), su), sv), lerp(lerp(hs(i, j, k + 1), hs(i + 1, j, k + 1), su), lerp(hs(i, j + 1, k + 1), hs(i + 1, j + 1, k + 1), su), sv), sw);
+}
+// Kärnan: en låg, rundad kaka av lera. Kulorna trycks fast på den och sitter till en tredjedel inne i den,
+// så att glasyren fyller springorna, som på den riktiga ljusstaken.
+const KARNA = { R: 0.64, H: 0.5, e: 0.2 };
+function karna(x, y, z) {
+  const { R, H, e } = KARNA, qx = Math.hypot(x, z) - (R - e), qy = Math.abs(y - H / 2) - (H / 2 - e);
+  return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - e;
+}
+function klaseKulor() {
+  const r = rng(23), kulor = [];
+  const grad = (x, y, z) => {
+    const e = 0.002, gx = karna(x + e, y, z) - karna(x - e, y, z), gy = karna(x, y + e, z) - karna(x, y - e, z), gz = karna(x, y, z + e) - karna(x, y, z - e);
+    const l = Math.hypot(gx, gy, gz) || 1; return [gx / l, gy / l, gz / l];
+  };
+  // Kulorna läggs ut en i taget där det finns plats: stora nertill på sidan, mindre ovanpå och närmast hålet.
+  // Andra omgången fyller luckorna med små kulor.
+  const lagg = (forsok, skala, tat) => {
+    for (let t = 0; t < forsok; t++) {
+      const a = r() * TAU, rad = 0.2 + r() * 0.6;
+      let x = Math.cos(a) * rad, y = r() * 0.6, z = Math.sin(a) * rad;
+      for (let s = 0; s < 5; s++) { const d = karna(x, y, z), g = grad(x, y, z); x -= g[0] * d; y -= g[1] * d; z -= g[2] * d; }
+      const rr = Math.hypot(x, z), g = grad(x, y, z);
+      if (y < 0.07 || rr < 0.31) continue;
+      const rb = lerp(0.178, 0.138, clamp(g[1], 0, 1)) * lerp(0.82, 1, clamp((rr - 0.33) / 0.3, 0, 1)) * (0.86 + 0.28 * r()) * skala;
+      const c = [x + g[0] * rb * 0.12, y + g[1] * rb * 0.12, z + g[2] * rb * 0.12];
+      if (kulor.some((k) => Math.hypot(k.c[0] - c[0], k.c[1] - c[1], k.c[2] - c[2]) < tat * (k.r + rb))) continue;
+      kulor.push({ c, r: rb, sy: 0.88 + r() * 0.12, sx: 1 + (r() - 0.5) * 0.22, sz: 1 + (r() - 0.5) * 0.22, f: r() * TAU });
     }
-  }
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const a = y * (W + 1) + x, b = a + W + 1;
-    if (y > 0) idx.push(a, b, a + 1);
-    if (y < H - 1) idx.push(a + 1, b, b + 1);
-  }
-  return { p, n, idx };
+  };
+  lagg(2500, 1, 0.97);
+  lagg(2500, 0.72, 0.93);
+  return kulor;
 }
 
 function klaseGeometri() {
-  const r = rng(7), seg = LOWQ ? 18 : 30;
-  const kulor = [];
-  const varv = (antal, ring, y0, rMin, rMax, fas) => {
-    for (let k = 0; k < antal; k++) {
-      const a = fas + k / antal * TAU + (r() - 0.5) * 0.22, rr = lerp(rMin, rMax, r());
-      const R = ring + (r() - 0.5) * 0.05;
-      kulor.push({ c: [Math.cos(a) * R, y0 === null ? rr * 0.92 : y0 + (r() - 0.5) * 0.04, Math.sin(a) * R], r: rr });
+  const kulor = klaseKulor();
+  const h = LOWQ ? 0.028 : 0.018, K = 0.022;
+  const X0 = -1.15, Y0 = -0.04, Z0 = -1.15;
+  const nx = Math.ceil(2.3 / h) + 1, ny = Math.ceil(0.95 / h) + 1, nz = nx;
+  const id = (i, j, k) => (k * ny + j) * nx + i;
+  const S = new Float32Array(nx * ny * nz);
+  // mjuk union av kulorna: summan av exp(-d/K)
+  for (const b of kulor) {
+    const m = b.r * 1.15 + 9 * K;
+    const i0 = Math.max(0, Math.floor((b.c[0] - m - X0) / h)), i1 = Math.min(nx - 1, Math.ceil((b.c[0] + m - X0) / h));
+    const j0 = Math.max(0, Math.floor((b.c[1] - m - Y0) / h)), j1 = Math.min(ny - 1, Math.ceil((b.c[1] + m - Y0) / h));
+    const k0 = Math.max(0, Math.floor((b.c[2] - m - Z0) / h)), k1 = Math.min(nz - 1, Math.ceil((b.c[2] + m - Z0) / h));
+    for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const dx = (X0 + i * h - b.c[0]) / b.sx, dy = (Y0 + j * h - b.c[1]) / b.sy, dz = (Z0 + k * h - b.c[2]) / b.sz;
+      const l = Math.hypot(dx, dy, dz) || 1e-6, knol = 1 + 0.06 * Math.sin(2.1 * dx / l + b.f) * Math.sin(1.7 * dz / l + b.f * 1.3) + 0.04 * Math.sin(2.9 * dy / l + b.f * 0.7);
+      S[id(i, j, k)] += Math.exp(-(l - b.r * knol) / K);
     }
-  };
-  varv(10, 0.56, null, 0.19, 0.25, 0);      // nedersta varvet, störst
-  varv(10, 0.66, 0.24, 0.085, 0.12, 0.31);  // mindre kulor i springorna, en bit upp
-  varv(10, 0.41, 0.33, 0.15, 0.19, 0.33);   // mellanvarvet
-  varv(12, 0.3, 0.52, 0.085, 0.115, 0.1);   // runt ljushållaren
-  varv(7, 0.5, 0.47, 0.07, 0.095, 0.9);     // fyllnad högst upp
-  const P = [], Nn = [], I = [], A = [];
-  const holR = 0.17, hylsR = 0.26, topp = 0.62;
-  const aoVid = (p) => { // hur instängd en punkt är bland grannkulorna
-    let occ = 0;
-    for (const k of kulor) { const d = Math.hypot(p[0] - k.c[0], p[1] - k.c[1], p[2] - k.c[2]) - k.r; if (d > -0.003) occ += smooth(0.1, 0.0, d) * 0.55; }
-    const rr = Math.hypot(p[0], p[2]);
-    if (rr < hylsR + 0.06 && p[1] < topp) occ += smooth(hylsR + 0.06, hylsR, rr) * 0.4;
-    return clamp(1 - occ, 0.18, 1) * lerp(0.45, 1, smooth(0, 0.12, p[1]));
-  };
-  const lagg = (p, n, idx, aoFn) => {
-    orientera(idx, p, n);
-    const o = P.length / 3;
-    for (let v = 0; v < p.length / 3; v++) {
-      const q = [p[v * 3], p[v * 3 + 1], p[v * 3 + 2]];
-      P.push(...q); Nn.push(n[v * 3], n[v * 3 + 1], n[v * 3 + 2]); A.push(aoFn(q));
-    }
-    for (const i of idx) I.push(i + o);
-  };
-  for (const k of kulor) {
-    const s = klot(k.r, 1 + (r() - 0.5) * 0.1, 0.88 + r() * 0.08, 1 + (r() - 0.5) * 0.1, ...k.c, seg, r() * 6);
-    lagg(s.p, s.n, s.idx, (q) => {
-      // bortse från den egna kulan
-      let occ = 0;
-      for (const j of kulor) { if (j === k) continue; const d = Math.hypot(q[0] - j.c[0], q[1] - j.c[1], q[2] - j.c[2]) - j.r; occ += smooth(0.1, 0.0, d) * 0.55; }
-      const rr = Math.hypot(q[0], q[2]);
-      if (rr < hylsR + 0.08 && q[1] < topp) occ += smooth(hylsR + 0.08, hylsR, rr) * 0.35;
-      return clamp(1 - occ, 0.16, 1) * lerp(0.4, 1, smooth(0, 0.1, q[1]));
-    });
   }
-  // ljushållaren i mitten (svarvad profil) och en platt fot under
-  const prof = [];
-  const n = LOWQ ? 5 : 8;
-  prof.push(new Vector2(0.001, 0.2));
-  prof.push(new Vector2(holR - 0.02, 0.2));
-  for (let k = 0; k <= n; k++) { const a = k / n * Math.PI / 2; prof.push(new Vector2(holR - 0.02 + Math.sin(a) * 0.02, 0.22 - Math.cos(a) * 0.02 + 0.0)); }
-  prof.push(new Vector2(holR, topp - 0.03));
-  for (let k = 0; k <= n * 2; k++) { const a = k / (n * 2) * Math.PI; prof.push(new Vector2((holR + hylsR) / 2 - Math.cos(a) * (hylsR - holR) / 2, topp - 0.03 + Math.sin(a) * 0.04)); }
-  prof.push(new Vector2(hylsR, 0.05));
-  prof.push(new Vector2(0.48, 0.04));
-  prof.push(new Vector2(0.5, 0.015));
-  prof.push(new Vector2(0.48, 0.0));
-  prof.push(new Vector2(0.001, 0.0));
-  prof.reverse(); // utsidan uppåt, så att Three.js normaler pekar ut ur leran
-  const lathe = new LatheGeometry(prof, LOWQ ? 40 : 64);
-  const lp = lathe.getAttribute('position').array, ln = lathe.getAttribute('normal').array;
-  lagg(Array.from(lp), Array.from(ln), Array.from(lathe.index.array), (q) => {
-    const rr = Math.hypot(q[0], q[2]);
-    if (rr < holR + 0.005 && q[1] < topp - 0.03) return lerp(0.08, 0.5, smooth(0.2, topp - 0.03, q[1]));
-    return aoVid(q);
-  });
-  lathe.dispose();
+  const holR = 0.222;
+  const smax = (a, b, k) => { const t = clamp(0.5 + 0.5 * (a - b) / k, 0, 1); return lerp(b, a, t) + k * t * (1 - t); };
+  const D = new Float32Array(nx * ny * nz);
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const x = X0 + i * h, y = Y0 + j * h, z = Z0 + k * h, rr = Math.hypot(x, z);
+    const v = S[id(i, j, k)];
+    // kärnan smälter ihop med kulorna på samma mjuka sätt, så att springorna fylls
+    const vk = v + Math.exp(-karna(x, y, z) / K);
+    let d = vk > 1e-30 ? -K * Math.log(vk) : 1;
+    // knöligt, som för hand
+    d += 0.003 * Math.sin(13 * x + 1.3) * Math.sin(11 * y + 0.7) * Math.sin(15 * z + 2.1);
+    // hålet för ljuset (rundad kant) och platt botten
+    d = smax(d, -Math.max(rr - holR, 0.13 - y), 0.05);
+    d = smax(d, -y, 0.02);
+    D[id(i, j, k)] = d;
+  }
+  const las = (x, y, z) => { // trilinjär avläsning
+    const fx = clamp((x - X0) / h, 0, nx - 1.001), fy = clamp((y - Y0) / h, 0, ny - 1.001), fz = clamp((z - Z0) / h, 0, nz - 1.001);
+    const i = fx | 0, j = fy | 0, k = fz | 0, u = fx - i, v = fy - j, w = fz - k;
+    const c = (a, b, e) => D[id(i + a, j + b, k + e)];
+    return lerp(lerp(lerp(c(0, 0, 0), c(1, 0, 0), u), lerp(c(0, 1, 0), c(1, 1, 0), u), v), lerp(lerp(c(0, 0, 1), c(1, 0, 1), u), lerp(c(0, 1, 1), c(1, 1, 1), u), v), w);
+  };
+  // surface nets: en punkt i varje cell som ytan går igenom
+  const cid = (i, j, k) => (k * (ny - 1) + j) * (nx - 1) + i;
+  const cell = new Int32Array((nx - 1) * (ny - 1) * (nz - 1)).fill(-1);
+  const P = [], Nn = [], A = [], I = [];
+  const kanter = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  const hx = [0, 1, 0, 1, 0, 1, 0, 1], hy = [0, 0, 1, 1, 0, 0, 1, 1], hz = [0, 0, 0, 0, 1, 1, 1, 1];
+  const vals = new Float32Array(8);
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    let inne = 0;
+    for (let c = 0; c < 8; c++) { vals[c] = D[id(i + hx[c], j + hy[c], k + hz[c])]; if (vals[c] < 0) inne++; }
+    if (inne === 0 || inne === 8) continue;
+    let sx = 0, sy = 0, sz = 0, n = 0;
+    for (const [a, b] of kanter) {
+      const va = vals[a], vb = vals[b];
+      if ((va < 0) === (vb < 0)) continue;
+      const t = va / (va - vb);
+      sx += hx[a] + (hx[b] - hx[a]) * t; sy += hy[a] + (hy[b] - hy[a]) * t; sz += hz[a] + (hz[b] - hz[a]) * t; n++;
+    }
+    const x = X0 + (i + sx / n) * h, y = Y0 + (j + sy / n) * h, z = Z0 + (k + sz / n) * h, e = h * 0.5;
+    let gx = las(x + e, y, z) - las(x - e, y, z), gy = las(x, y + e, z) - las(x, y - e, z), gz = las(x, y, z + e) - las(x, y, z - e);
+    let gl = Math.hypot(gx, gy, gz) || 1; gx /= gl; gy /= gl; gz /= gl;
+    // glasyren är inte spegelslät: små ojämnheter bryter upp reflexerna
+    gx += 0.08 * brus(x * 26, y * 26, z * 26) + 0.06 * brus(x * 90, y * 90, z * 90); gy += 0.08 * brus(x * 26 + 40, y * 26, z * 26) + 0.06 * brus(x * 90 + 9, y * 90, z * 90); gz += 0.08 * brus(x * 26, y * 26 + 40, z * 26) + 0.06 * brus(x * 90, y * 90 + 9, z * 90);
+    gl = Math.hypot(gx, gy, gz) || 1; gx /= gl; gy /= gl; gz /= gl;
+    // AO ur avståndsfältet: hur nära annan lera punkten ligger längs normalen
+    let occ = 0;
+    for (let s = 1; s <= 5; s++) { const dd = s * 0.035; occ += (dd - las(x + gx * dd, y + gy * dd, z + gz * dd)) / Math.pow(2, s); }
+    let ao = clamp(1 - occ * 7, 0.12, 1) * lerp(0.4, 1, smooth(0, 0.12, y));
+    if (Math.hypot(x, z) < holR + 0.01 && y < 0.5) ao *= lerp(0.25, 1, smooth(0.13, 0.5, y));
+    cell[cid(i, j, k)] = P.length / 3;
+    P.push(x, y, z); Nn.push(gx, gy, gz); A.push(ao);
+  }
+  // en fyrhörning för varje gallerkant som ytan korsar
+  const quad = (a, b, c, d, fram) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (fram) I.push(a, b, c, a, c, d); else I.push(a, c, b, a, d, c); };
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const v0 = D[id(i, j, k)] < 0;
+    if (v0 !== (D[id(i + 1, j, k)] < 0)) quad(cell[cid(i, j - 1, k - 1)], cell[cid(i, j, k - 1)], cell[cid(i, j, k)], cell[cid(i, j - 1, k)], v0);
+    if (v0 !== (D[id(i, j + 1, k)] < 0)) quad(cell[cid(i - 1, j, k - 1)], cell[cid(i - 1, j, k)], cell[cid(i, j, k)], cell[cid(i, j, k - 1)], v0);
+    if (v0 !== (D[id(i, j, k + 1)] < 0)) quad(cell[cid(i - 1, j - 1, k)], cell[cid(i, j - 1, k)], cell[cid(i, j, k)], cell[cid(i - 1, j, k)], v0);
+  }
+  orientera(I, P, Nn);
   const g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3));
   g.setAttribute('normal', new BufferAttribute(new Float32Array(Nn), 3));
@@ -286,7 +325,7 @@ function klaseGeometri() {
 
 // ---------- Ljus och studio ----------
 // En grå studio med stora ljusa skärmar, så att den blanka glasyren får tydliga reflexer (som på fotona).
-function studio() {
+function studio(golvFarg = [0.78, 0.76, 0.72]) {
   const s = new Scene();
   const ruta = (w, h, c, pos, mot) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(c, c * 0.99, c * 0.97) })); m.position.set(...pos); m.lookAt(...mot); s.add(m); };
   const rum = new Mesh(new BoxGeometry(20, 12, 20), new MeshBasicMaterial({ color: new Color(0.42, 0.41, 0.4), side: BackSide }));
@@ -295,7 +334,7 @@ function studio() {
   ruta(2.2, 7, 11, [-8, 4, 3], [0, 1, 0]);        // smal list till vänster
   ruta(6, 5, 2.4, [8, 3.5, -2], [0, 1, 0]);       // dämpad skärm till höger
   ruta(4, 2, 4, [1, 3, 9], [0, 1, 0]);            // liten framifrån
-  const golv = new Mesh(new PlaneGeometry(20, 20), new MeshBasicMaterial({ color: new Color(0.78, 0.76, 0.72) }));
+  const golv = new Mesh(new PlaneGeometry(20, 20), new MeshBasicMaterial({ color: new Color(...golvFarg) }));
   golv.rotation.x = -Math.PI / 2; golv.position.y = -0.01; s.add(golv);
   return s;
 }
@@ -310,6 +349,44 @@ function kontaktskugga(storlek, styrka) { // mjuk mörk fläck precis under för
   return m;
 }
 
+// Ett kronljus som brunnit en bit, med en låga som fladdrar och lyser upp glasyren
+function ljus(botten) {
+  const grp = new Group();
+  const R = 0.2, H = 1.45, topp = botten + H;
+  const prof = [new Vector2(0.001, botten), new Vector2(R, botten), new Vector2(R, topp - 0.05)];
+  for (let k = 1; k <= 6; k++) { const a = k / 6 * Math.PI / 2; prof.push(new Vector2(R - 0.05 + Math.cos(a) * 0.05, topp - 0.05 + Math.sin(a) * 0.05)); }
+  prof.push(new Vector2(R * 0.6, topp - 0.004), new Vector2(0.001, topp - 0.035));
+  const stearin = new Mesh(new LatheGeometry(prof, LOWQ ? 32 : 56), new MeshStandardMaterial({ color: 0xf1ebe2, roughness: 0.85, envMapIntensity: 0.55, emissive: 0xff9a3c, emissiveIntensity: 0.04 }));
+  stearin.castShadow = true;
+  const vek = new Mesh(new BoxGeometry(0.016, 0.1, 0.016), new MeshBasicMaterial({ color: 0x1b130d }));
+  vek.position.y = topp + 0.02;
+  // lågan: en droppe med en ljusare kärna
+  const droppe = (hojd, bredd) => {
+    const q = [];
+    for (let k = 0; k <= 14; k++) { const t = k / 14; q.push(new Vector2(Math.max(0.0005, bredd * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.72)), 0.85) * (1 - 0.25 * t)), t * hojd)); }
+    return new LatheGeometry(q, 24);
+  };
+  const add = (c, o) => new MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: 2, depthWrite: false });
+  const laga = new Group();
+  const yttre = new Mesh(droppe(0.36, 0.062), add(0xff9a3a, 0.85));
+  const inre = new Mesh(droppe(0.22, 0.036), add(0xfff0d0, 0.95));
+  inre.position.y = 0.025;
+  laga.add(yttre, inre);
+  laga.position.y = topp + 0.045;
+  // ljusskenet runt lågan (vänds mot kameran)
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,190,110,0.55)'); gr.addColorStop(0.25, 'rgba(255,150,70,0.18)'); gr.addColorStop(1, 'rgba(255,120,40,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  const sken = new Mesh(new PlaneGeometry(1.5, 1.5), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, blending: 2, depthWrite: false, depthTest: false }));
+  sken.renderOrder = 10; // ovanpå allt, annars skär skenet genom ljuset
+  sken.position.y = topp + 0.17;
+  const lampa = new PointLight(0xffa456, 2.6, 0, 1.6);
+  lampa.position.y = topp + 0.2;
+  grp.add(stearin, vek, laga, sken, lampa);
+  return { grupp: grp, laga, sken, lampa, topp: topp + 0.42 };
+}
+
 function laddaRander() {
   return new Promise((res, rej) => {
     const img = new Image();
@@ -320,11 +397,11 @@ function laddaRander() {
 }
 
 // ---------- Scenen ----------
-// lage: 'hero' (båda), 'sebra' eller 'klase'
+// lage: 'hero' (Klase med ett tänt ljus på en röd duk), 'sebra' eller 'klase'
 async function bygg(renderer, lage) {
   const scen = new Scene();
   const pm = new PMREMGenerator(renderer);
-  scen.environment = pm.fromScene(studio(), 0.02).texture;
+  scen.environment = pm.fromScene(lage === 'hero' ? studio([0.62, 0.12, 0.13]) : studio(), 0.02).texture;
   pm.dispose();
   const sol = new DirectionalLight(0xffffff, 1.5);
   sol.position.set(-3, 6, 3.5);
@@ -333,12 +410,12 @@ async function bygg(renderer, lage) {
   Object.assign(sol.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 1, far: 16 });
   sol.shadow.radius = 10; sol.shadow.blurSamples = 16; sol.shadow.bias = -0.0005;
   scen.add(sol, sol.target);
-  const golv = new Mesh(new PlaneGeometry(14, 14), new ShadowMaterial({ opacity: 0.16 }));
+  const golv = new Mesh(new PlaneGeometry(14, 14), new ShadowMaterial({ opacity: lage === 'hero' ? 0.24 : 0.16 }));
   golv.rotation.x = -Math.PI / 2; golv.receiveShadow = true;
   scen.add(golv);
 
   const foremal = {};
-  if (lage !== 'klase') {
+  if (lage === 'sebra') {
     const rander = await laddaRander();
     const { g, radie, hojd } = sebraGeometri(LOWQ ? 150 : 240, LOWQ ? 34 : 52);
     const m = new Mesh(g, medAO(glasyr(0xffffff), rander));
@@ -348,21 +425,20 @@ async function bygg(renderer, lage) {
   }
   if (lage !== 'sebra') {
     const { g, radie, hojd } = klaseGeometri();
-    const m = new Mesh(g, medAO(glasyr(0x0d0c0b)));
+    const m = new Mesh(g, medAO(glasyr(0x080706, 0.24)));
     m.castShadow = true;
     const grp = new Group(); grp.add(m, kontaktskugga(radie * 1.9, 0.5));
-    foremal.klase = { grupp: grp, mesh: m, radie, hojd };
+    foremal.klase = { grupp: grp, mesh: m, radie, hojd, kropp: hojd };
+    if (lage === 'hero') {
+      const l = ljus(0.13);
+      grp.add(l.grupp);
+      foremal.klase.hojd = l.topp;
+      foremal.klase.ljus = l;
+      sol.intensity = 0.9;
+    }
   }
   // placering: i toppen står ljusstaken snett bakom skålen till vänster
-  if (lage === 'hero') {
-    foremal.sebra.grupp.position.set(0.42, 0, 0.18);
-    foremal.klase.grupp.position.set(-1.2, 0, -0.45);
-    foremal.klase.grupp.scale.setScalar(0.86);
-    foremal.sebra.grupp.rotation.y = 0.5; foremal.klase.grupp.rotation.y = 1.2;
-  } else {
-    const f = foremal[lage];
-    f.grupp.rotation.y = lage === 'sebra' ? 0.5 : 0.3;
-  }
+  foremal[lage === 'hero' ? 'klase' : lage].grupp.rotation.y = lage === 'sebra' ? 0.5 : 0.3;
   for (const f of Object.values(foremal)) scen.add(f.grupp);
   return { scen, foremal, sol };
 }
@@ -372,16 +448,14 @@ async function bygg(renderer, lage) {
 // en viss del av bilden och ligger mitt i den.
 function rama(kamera, lage, aspekt, foremal, fyll) {
   const hero = lage === 'hero';
-  // smal bild (mobilen): ljusstaken står längre bak, så att paret blir högre och kan visas större
-  if (hero) foremal.klase.grupp.position.set(aspekt < 1.25 ? -0.8 : -1.2, 0, aspekt < 1.25 ? -1.15 : -0.45);
-  fyll = fyll || (hero ? 0.86 : 0.8);
+  fyll = fyll || (hero ? 0.8 : 0.8);
   const pts = [];
   for (const [k, f] of Object.entries(foremal)) {
-    if (!hero && k !== lage) continue;
+    if (k !== (hero ? 'klase' : lage)) continue;
     const s = f.grupp.scale.x, r = f.radie * s, h = f.hojd * s, o = f.grupp.position;
     for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; for (const y of [0, h]) pts.push(new Vector3(o.x + Math.cos(a) * r, y, o.z + Math.sin(a) * r)); }
   }
-  const el = hero ? 0.52 : (lage === 'sebra' ? 0.66 : 0.6), az = hero ? 0.1 : 0;
+  const el = hero ? 0.42 : (lage === 'sebra' ? 0.66 : 0.6), az = 0;
   const dir = new Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
   const mitt = new Vector3();
   pts.forEach(p => mitt.add(p)); mitt.multiplyScalar(1 / pts.length);
@@ -447,10 +521,19 @@ async function starta(stage) {
       const f = foremal[el.dataset.etikett];
       if (!f) return;
       // ovanför föremålets högsta punkt i bild (bakre kanten), mitt över föremålet
+      const s = f.grupp.scale.y, r = f.radie * s;
+      if (el.dataset.sida) { // till höger om föremålet, i höjd med ovansidan
+        let xm = -Infinity, ym = -Infinity;
+        for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; v3.set(Math.cos(a) * r, (f.kropp || f.hojd) * s * 0.7, Math.sin(a) * r).add(f.grupp.position).project(kamera); xm = Math.max(xm, v3.x); }
+        v3.set(0, (f.kropp || f.hojd) * s, 0).add(f.grupp.position).project(kamera); ym = v3.y;
+        el.style.left = ((xm + 1) / 2 * 100).toFixed(2) + '%';
+        el.style.top = ((1 - ym) / 2 * 100).toFixed(2) + '%';
+        el.classList.add('is-placerad');
+        return;
+      }
       v3.set(0, 0, 0).add(f.grupp.position).project(kamera);
       const x = v3.x;
       let y = -Infinity;
-      const s = f.grupp.scale.y, r = f.radie * s;
       for (let i = 0; i < 24; i++) {
         const a = i / 24 * TAU;
         v3.set(Math.cos(a) * r * 0.8, f.hojd * s, Math.sin(a) * r * 0.8).add(f.grupp.position).project(kamera);
@@ -486,6 +569,18 @@ async function starta(stage) {
     const still = STILL.matches;
     if (!still) { snurr += dt * 0.14; behov = true; }
     if (!dra && fart && !still) { drag += fart; fart *= 0.93; if (Math.abs(fart) < 1e-4) fart = 0; behov = true; }
+    const l = foremal.klase && foremal.klase.ljus;
+    if (l) {
+      l.sken.quaternion.copy(kamera.quaternion);
+      if (!still) {
+        const t = nu / 1000, f = 1 + 0.07 * Math.sin(t * 9.3) + 0.045 * Math.sin(t * 15.7 + 1.1) + 0.03 * Math.sin(t * 27.1 + 2.3);
+        l.laga.scale.set(1 / Math.sqrt(f), f, 1 / Math.sqrt(f));
+        l.laga.rotation.z = 0.05 * Math.sin(t * 2.7) + 0.03 * Math.sin(t * 6.1 + 0.5);
+        l.lampa.intensity = 2.6 * (0.86 + 0.14 * f);
+        l.sken.scale.setScalar(0.94 + 0.06 * f);
+        behov = true;
+      }
+    }
     if (!behov) return;
     // telefoner: halv bildfrekvens när ingen rör sidan (snurret är långsamt nog)
     udda = !udda;
@@ -516,6 +611,23 @@ if (new URLSearchParams(location.search).has('stillbild')) {
     const { scen, foremal } = await bygg(r, lage);
     const k = new PerspectiveCamera(26, b / h, 0.1, 100);
     rama(k, lage, b / h, foremal);
+    if (foremal.klase && foremal.klase.ljus) foremal.klase.ljus.sken.quaternion.copy(k.quaternion);
+    r.render(scen, k);
+    const url = c.toDataURL('image/png');
+    r.dispose();
+    return url;
+  };
+  // Jämför med ett foto: samma vinkel (el = höjd över bordet i grader), vridning rot (radianer)
+  window.prov = async (lage, b, h, el, rot = 0) => {
+    const c = document.createElement('canvas'); c.width = b; c.height = h;
+    const r = nyRenderare(c, true);
+    r.setPixelRatio(1); r.setSize(b, h, false);
+    const { scen, foremal } = await bygg(r, lage);
+    foremal[lage].grupp.rotation.y = rot;
+    const k = new PerspectiveCamera(26, b / h, 0.1, 100);
+    const f = foremal[lage], e = el * Math.PI / 180, mitt = new Vector3(0, f.hojd * 0.4, 0);
+    const d = f.radie * 2 / Math.tan(13 * Math.PI / 180) * 0.62;
+    k.position.set(0, Math.sin(e) * d, Math.cos(e) * d).add(mitt); k.lookAt(mitt); k.updateProjectionMatrix();
     r.render(scen, k);
     const url = c.toDataURL('image/png');
     r.dispose();

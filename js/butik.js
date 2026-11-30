@@ -186,7 +186,7 @@ document.querySelectorAll('.galleri').forEach(gal => {
     stage.hidden = !tre;
     stor.hidden = tre;
     // 3D-modellen laddas först när någon vill se den
-    if (tre && !stage.dataset.laddad) { stage.dataset.laddad = '1'; import('./form3d.js?v=2').catch(() => {}); }
+    if (tre && !stage.dataset.laddad) { stage.dataset.laddad = '1'; import('./form3d.js?v=3').catch(() => {}); }
     if (!tre) {
       stor.src = k.dataset.vy;
       stor.alt = k.querySelector('img')?.alt || '';
