@@ -3,41 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tack för ditt meddelande! – Artera UF</title>
+  <title>Tack för ditt meddelande · Artera UF</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#F0E8DD">
+  <meta name="theme-color" content="#EEECE7">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Marcellus&family=Reenie+Beanie&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=10">
+  <link rel="preload" href="/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=12">
 </head>
-<body class="page page--centered">
-  <header class="page__top">
-    <div class="wrap">
-      <a href="/" class="logo" aria-label="Artera UF, till startsidan">
-        <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="#CFC0B0"/><g transform="rotate(-24 32 27)"><rect x="3" y="25" width="11" height="4.4" rx="2.2" fill="#C9A47F"/><rect x="50" y="25" width="11" height="4.4" rx="2.2" fill="#C9A47F"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7" fill="#D9BC9E" stroke="#A8825F" stroke-width="1.4"/></g></svg>
-        <span class="logo__word">Artera<span class="logo__uf">UF</span></span>
+<body>
+  <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+
+  <header class="huvud">
+    <div class="huvud__inre">
+      <a href="/" class="logga" aria-label="Artera UF, till startsidan">
+        <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".2"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
+        <span class="logga__ord">Artera</span>
       </a>
+      <button class="huvud__menyknapp" id="menyKnapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
+      <nav class="meny" id="meny" aria-label="Huvudmeny">
+        <a href="/#butik">Butik</a>
+        <a href="/#sa-gor-vi">Så gör vi</a>
+        <a href="/#om-oss">Om oss</a>
+        <a href="/#fragor">Frågor</a>
+        <button type="button" class="meny__vagn" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span data-kv-antal></span></button>
+      </nav>
     </div>
   </header>
-  <main class="page__main">
-    <div class="wrap">
-      <h1>Tack för ditt meddelande!</h1>
-      <p class="lead">Vi har fått det och svarar så snart vi kan, oftast inom ett par dagar.</p>
-      <div class="page__actions"><a href="/" class="btn">Till startsidan</a></div>
-    </div>
+
+  <main id="innehall" class="enkel">
+    <h1>Tack för ditt meddelande.</h1>
+    <p class="ingress">Vi har fått det och svarar så snart vi kan.</p>
+    <a href="/" class="knapp">Till startsidan</a>
   </main>
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <p class="footer__brand">Artera UF, Mora</p>
-      <ul class="footer__links">
-        <li><a href="/kopvillkor.html">Köpvillkor</a></li>
-        <li><a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a></li>
-      </ul>
-      <p class="footer__credit">Sidan är byggd av <a href="https://elevorauf.se" rel="noopener">Elevora UF</a></p>
+
+  <footer class="fot">
+    <p class="fot__ord" aria-hidden="true">Artera</p>
+    <div class="fot__rad">
+      <p>Artera UF · Mora</p>
+      <nav aria-label="Sidfot">
+        <a href="/kopvillkor">Köpvillkor</a>
+        <a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a>
+        <a href="/#kontakt">Kontakt</a>
+      </nav>
+      <p>© <span id="ar">2026</span></p>
     </div>
   </footer>
+
+  <script type="module" src="/js/main.js?v=12"></script>
+  <script type="module" src="/js/butik.js?v=12"></script>
 </body>
 </html>
