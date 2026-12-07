@@ -11,53 +11,53 @@
   <meta property="og:locale" content="sv_SE">
   <meta property="og:image" content="https://arterauf.2w5gpvjy65.workers.dev/img/og.jpg?v=8">
   <meta property="og:url" content="https://arterauf.2w5gpvjy65.workers.dev/">
-  <meta name="theme-color" content="#F2ECE2">
+  <meta name="theme-color" content="#E9CEC2">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=20">
+  <link rel="stylesheet" href="/css/style.css?v=21">
 </head>
 <body>
   <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
 
   <header class="huvud">
     <div class="huvud__inre">
-      <a href="/" class="logga" aria-label="Artera UF, till startsidan">
-        <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".2"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
-        <span class="logga__ord">Artera</span>
-      </a>
+      <button class="huvud__menyknapp" id="menyKnapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
       <nav class="meny" id="meny" aria-label="Huvudmeny">
         <a href="/#butik">Butik</a>
         <a href="/#sa-gor-vi">Så gör vi</a>
         <a href="/#om-oss">Om oss</a>
       </nav>
-      <div class="huvud__hoger">
-        <button type="button" class="vagnknapp" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span class="vagnknapp__antal" data-kv-antal></span></button>
-        <button class="huvud__menyknapp" id="menyKnapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
-      </div>
+      <a href="/" class="logga" aria-label="Artera UF, till startsidan">
+        <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".22"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
+        <span class="logga__ord">Artera</span>
+      </a>
+      <button type="button" class="vagnknapp" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span class="vagnknapp__antal" data-kv-antal></span></button>
     </div>
   </header>
 
   <main id="innehall">
     <section class="hero" aria-labelledby="hero-rubrik">
-      <div class="hero__text">
-        <p class="hero__over">Handgjord keramik från Mora</p>
-        <h1 class="hero__rubrik" id="hero-rubrik">Varje rand <span>för hand.</span></h1>
-        <p class="hero__ingress">Skålar och ljusstakar i lera som vi fyra formar, målar och glaserar själva. Ingen bit blir den andra helt lik.</p>
-        <div class="hero__knappar">
-          <a class="knapp" href="#butik">Till butiken <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="lank" href="#sa-gor-vi">Så gör vi</a>
-        </div>
-        <p class="hero__liten">Frakt 39 kr. Kort, Klarna eller Swish.</p>
+      <h1 class="hero__rubrik" id="hero-rubrik" data-hero-rubrik><span>Varje rand</span> <span>för hand.</span></h1>
+
+      <div class="hero__stilleben" data-hero>
+        <figure class="hero__sak hero__sak--klase" data-hero-sak="klase">
+          <div class="hero__bild"><img src="/img/hero/klase.webp" srcset="/img/hero/klase-600.webp 600w, /img/hero/klase.webp 740w" sizes="(min-width: 960px) 26vw, 44vw" width="740" height="802" alt="Ljusstaken Klase, svarta glaserade lerkulor runt en hållare för ett kronljus" fetchpriority="high"></div>
+          <figcaption><a href="/butik/klase"><span class="hero__namn">Klase</span> <span class="hero__pris">245 kr</span></a></figcaption>
+        </figure>
+        <figure class="hero__sak hero__sak--sebra" data-hero-sak="sebra">
+          <div class="hero__bild"><img src="/img/hero/sebra.webp" srcset="/img/hero/sebra-600.webp 600w, /img/hero/sebra.webp 904w" sizes="(min-width: 960px) 34vw, 60vw" width="904" height="820" alt="Skålen Sebra med svarta och vita ränder målade för hand och en vågig kant" fetchpriority="high"></div>
+          <figcaption><a href="/butik/sebra"><span class="hero__namn">Sebra</span> <span class="hero__pris">295 kr</span></a></figcaption>
+        </figure>
       </div>
 
-      <figure class="hero__scen" data-hero>
-        <div class="hero__foremal" data-hero-foremal>
-          <img src="/img/hero/sebra.webp" srcset="/img/hero/sebra-560.webp 560w, /img/hero/sebra.webp 920w" sizes="(min-width: 960px) 48vw, 100vw" width="920" height="870" alt="Skålen Sebra, svarta och vita ränder målade för hand och en vågig kant med fem flikar" fetchpriority="high">
+      <div class="hero__fot">
+        <p class="hero__ingress">Skålar och ljusstakar i lera från Mora. Vi fyra formar, målar och glaserar varje bit själva, så ingen blir den andra helt lik.</p>
+        <div class="hero__knappar">
+          <a class="knapp" href="#butik">Till butiken <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <figcaption class="hero__bildtext"><a href="/butik/sebra"><span>Sebra</span> skål, ca 17 cm <span class="hero__pris">295 kr</span></a></figcaption>
-      </figure>
+      </div>
     </section>
 
     <section class="nasta" id="butik" aria-label="Butiken">
@@ -65,7 +65,7 @@
     </section>
   </main>
 
-  <script type="module" src="/js/main.js?v=20"></script>
+  <script type="module" src="/js/main.js?v=21"></script>
   <script type="module" src="/js/butik.js?v=13"></script>
 </body>
 </html>
