@@ -11,12 +11,12 @@
   <meta property="og:locale" content="sv_SE">
   <meta property="og:image" content="https://arterauf.2w5gpvjy65.workers.dev/img/og.jpg?v=8">
   <meta property="og:url" content="https://arterauf.2w5gpvjy65.workers.dev/">
-  <meta name="theme-color" content="#981B20">
+  <meta name="theme-color" content="#F2ECE2">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=13">
+  <link rel="stylesheet" href="/css/style.css?v=20">
 </head>
 <body>
   <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
@@ -27,161 +27,45 @@
         <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".2"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
         <span class="logga__ord">Artera</span>
       </a>
-      <button class="huvud__menyknapp" id="menyKnapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
       <nav class="meny" id="meny" aria-label="Huvudmeny">
         <a href="/#butik">Butik</a>
         <a href="/#sa-gor-vi">Så gör vi</a>
         <a href="/#om-oss">Om oss</a>
-        <a href="/#fragor">Frågor</a>
-        <button type="button" class="meny__vagn" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span data-kv-antal></span></button>
       </nav>
+      <div class="huvud__hoger">
+        <button type="button" class="vagnknapp" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span class="vagnknapp__antal" data-kv-antal></span></button>
+        <button class="huvud__menyknapp" id="menyKnapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
+      </div>
     </div>
   </header>
 
   <main id="innehall">
     <section class="hero" aria-labelledby="hero-rubrik">
-      <h1 class="hero__rubrik" id="hero-rubrik">Keramik för levande ljus, gjord för hand i&nbsp;Mora.</h1>
-      <div class="hero__scen stage" data-stage="hero">
-        <img class="stage__poster" src="/img/3d/hero.webp?v=2" width="1400" height="1200" alt="Ljusstaken Klase av svarta glaserade lerkulor med ett tänt ljus, på en röd duk">
-        <a class="etikett etikett--sida" data-etikett="klase" data-sida="hoger" href="/butik/klase"><span class="etikett__namn"><span>Klase</span><span>149 kr</span></span></a>
-      </div>
       <div class="hero__text">
-        <p>Vi är fyra tjejer i ett UF-företag som gör ljusstakar, skålar och julpynt i lera. Allt formas och målas av oss, så ingen bit blir den andra lik.</p>
+        <p class="hero__over">Handgjord keramik från Mora</p>
+        <h1 class="hero__rubrik" id="hero-rubrik">Varje rand <span>för hand.</span></h1>
+        <p class="hero__ingress">Skålar och ljusstakar i lera som vi fyra formar, målar och glaserar själva. Ingen bit blir den andra helt lik.</p>
         <div class="hero__knappar">
-          <a class="knapp" href="#butik">Till butiken</a>
+          <a class="knapp" href="#butik">Till butiken <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="lank" href="#sa-gor-vi">Så gör vi</a>
         </div>
+        <p class="hero__liten">Frakt 39 kr. Kort, Klarna eller Swish.</p>
       </div>
-      <p class="hero__tips" aria-hidden="true">Dra i föremålen för att vrida dem</p>
-    </section>
 
-    <section class="butik" id="butik" aria-labelledby="butik-rubrik">
-      <div class="butik__intro">
-        <h2 id="butik-rubrik">Två former just&nbsp;nu</h2>
-        <p>Varje bit är gjord för hand och blir lite olik den förra. Det du får hem har vi format och målat själva, inte en fabrik.</p>
-        <dl class="fakta">
-          <div><dt>Frakt</dt><dd>39 kr med PostNord. Vi skickar inom 2 vardagar.</dd></div>
-          <div><dt>Betalning</dt><dd>Kort, Klarna eller Swish.</dd></div>
-          <div><dt>Ångerrätt</dt><dd>14 dagar. Läs <a href="/kopvillkor">köpvillkoren</a>.</dd></div>
-        </dl>
-      </div>
-      <ul class="produkter">
-        <li class="produkt">
-          <a class="produkt__bild" href="/butik/sebra" aria-label="Sebra, skål med vågig kant">
-            <img src="/img/foto/sebra-1.webp" srcset="/img/foto/sebra-1-480.webp 480w, /img/foto/sebra-1.webp 960w" sizes="(min-width: 900px) 30vw, 92vw" width="960" height="1200" alt="Skålen Sebra snett ovanifrån, med svarta och vita ränder inuti" loading="lazy">
-            <img class="produkt__bild2" src="/img/foto/sebra-3-480.webp" srcset="/img/foto/sebra-3-480.webp 480w, /img/foto/sebra-3.webp 960w" sizes="(min-width: 900px) 30vw, 92vw" width="960" height="1200" alt="" loading="lazy">
-          </a>
-          <div class="produkt__rad">
-            <h3><a href="/butik/sebra">Sebra</a></h3>
-            <p class="produkt__pris">295 kr</p>
-          </div>
-          <p class="produkt__typ">Skål med vågig kant, handmålade ränder</p>
-          <button type="button" class="knapp knapp--kontur" data-lagg-i="sebra">Lägg i kundvagnen</button>
-        </li>
-        <li class="produkt">
-          <a class="produkt__bild" href="/butik/klase" aria-label="Klase, ljusstake av lerkulor">
-            <img src="/img/foto/klase-1.webp" srcset="/img/foto/klase-1-480.webp 480w, /img/foto/klase-1.webp 960w" sizes="(min-width: 900px) 30vw, 92vw" width="960" height="1200" alt="Ljusstaken Klase, svarta blanka lerkulor runt en ljushållare" loading="lazy">
-            <img class="produkt__bild2" src="/img/foto/klase-2-480.webp" srcset="/img/foto/klase-2-480.webp 480w, /img/foto/klase-2.webp 960w" sizes="(min-width: 900px) 30vw, 92vw" width="960" height="1200" alt="" loading="lazy">
-          </a>
-          <div class="produkt__rad">
-            <h3><a href="/butik/klase">Klase</a></h3>
-            <p class="produkt__pris">245 kr</p>
-          </div>
-          <p class="produkt__typ">Ljusstake av blanka lerkulor</p>
-          <button type="button" class="knapp knapp--kontur" data-lagg-i="klase">Lägg i kundvagnen</button>
-        </li>
-      </ul>
-    </section>
-
-    <section class="process" id="sa-gor-vi" aria-labelledby="process-rubrik">
-      <figure class="process__bild">
-        <img src="/img/foto/sebra-3.webp" srcset="/img/foto/sebra-3-480.webp 480w, /img/foto/sebra-3.webp 960w" sizes="(min-width: 900px) 44vw, 100vw" width="960" height="1200" alt="Skålen Sebra rakt ovanifrån: fem flikar och ränder som grenar sig från mitten" loading="lazy">
-        <figcaption>Sebra ovanifrån. Ränderna är målade för hand.</figcaption>
+      <figure class="hero__scen" data-hero>
+        <div class="hero__foremal" data-hero-foremal>
+          <img src="/img/hero/sebra.webp" srcset="/img/hero/sebra-560.webp 560w, /img/hero/sebra.webp 920w" sizes="(min-width: 960px) 48vw, 100vw" width="920" height="870" alt="Skålen Sebra, svarta och vita ränder målade för hand och en vågig kant med fem flikar" fetchpriority="high">
+        </div>
+        <figcaption class="hero__bildtext"><a href="/butik/sebra"><span>Sebra</span> skål, ca 17 cm <span class="hero__pris">295 kr</span></a></figcaption>
       </figure>
-      <div class="process__text">
-        <h2 id="process-rubrik">Så gör vi</h2>
-        <ol class="steg">
-          <li><span class="steg__nr">01</span><h3>Kavla</h3><p>Vi kavlar ut leran till en jämn platta.</p></li>
-          <li><span class="steg__nr">02</span><h3>Forma</h3><p>Plattan viks upp till en skål med vågig kant. Ljusstaken bygger vi av små lerkulor runt hållaren.</p></li>
-          <li><span class="steg__nr">03</span><h3>Måla</h3><p>Ränderna målar vi för hand. Därför har ingen skål exakt samma mönster.</p></li>
-          <li><span class="steg__nr">04</span><h3>Bränna</h3><p>Sist glaserar vi och bränner allt i ugnen, så att ytan blir blank.</p></li>
-        </ol>
-      </div>
     </section>
 
-    <section class="signerad" aria-labelledby="signerad-rubrik">
-      <div class="signerad__text">
-        <h2 id="signerad-rubrik">Vänd på den</h2>
-        <p>Under foten på ljusstaken Klase har vi målat vårt A i guld. Det är vår signatur.</p>
-      </div>
-      <img class="signerad__bild" src="/img/foto/klase-a.webp" srcset="/img/foto/klase-a-480.webp 480w, /img/foto/klase-a.webp 960w" sizes="(min-width: 900px) 40vw, 100vw" width="960" height="1200" alt="Undersidan av ljusstaken Klase med ett handmålat A i guld" loading="lazy">
-    </section>
-
-    <section class="om" id="om-oss" aria-labelledby="om-rubrik">
-      <h2 id="om-rubrik" class="om__rubrik">Fyra från Mora</h2>
-      <p class="om__stor">Artera UF drivs av Meja, Nora, Embla och Lilly. Vi gör keramik tillsammans, från lera till glasyr, och säljer det vi gör här och på&nbsp;Instagram.</p>
-      <p class="om__lank"><a class="lank" href="https://www.instagram.com/arterauf/" rel="noopener">Följ oss på Instagram, @arterauf</a></p>
-    </section>
-
-    <section class="fragor" id="fragor" aria-labelledby="fragor-rubrik">
-      <h2 id="fragor-rubrik">Bra att veta</h2>
-      <div class="fragor__lista">
-        <details>
-          <summary>Hur skickar ni, och vad kostar det?</summary>
-          <p>Vi packar varje bit ordentligt och skickar med PostNord inom 2 vardagar. Frakten kostar 39 kr per beställning, oavsett hur mycket du köper.</p>
-        </details>
-        <details>
-          <summary>Hur betalar jag?</summary>
-          <p>Med kort, Klarna eller Swish. Betalningen sker hos Stripe, så vi ser aldrig dina kortuppgifter. Kvittot kommer till din mejl.</p>
-        </details>
-        <details>
-          <summary>Kan jag ångra mitt köp?</summary>
-          <p>Ja, du har 14 dagars ångerrätt från att du fått paketet. Skriv till oss så hjälper vi dig. Allt står i <a href="/kopvillkor">köpvillkoren</a>.</p>
-        </details>
-        <details>
-          <summary>Ser min skål ut exakt som på bilden?</summary>
-          <p>Nästan. Vi målar varje skål för hand, så ränderna och kanten blir lite olika från bit till bit. Formen och färgerna är desamma.</p>
-        </details>
-        <details>
-          <summary>Hur sköter jag den?</summary>
-          <p>Torka av med en fuktig trasa. Använd skålen till smycken, nycklar och andra småsaker, inte till mat. Lämna aldrig ett tänt ljus i ljusstaken utan uppsikt.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-rubrik">
-      <div class="kontakt__text">
-        <h2 id="kontakt-rubrik">Skriv till oss</h2>
-        <p>Frågor om en beställning, eller vill du ha något särskilt? Vi svarar så snart vi kan.</p>
-        <p><a class="lank" href="https://www.instagram.com/arterauf/" rel="noopener">@arterauf på Instagram</a></p>
-      </div>
-      <form class="formular" method="POST" action="https://api.web3forms.com/submit">
-        <input type="hidden" name="access_key" value="DIN-WEB3FORMS-NYCKEL">
-        <input type="hidden" name="subject" value="Nytt meddelande från arterauf">
-        <input type="hidden" name="redirect" value="https://arterauf.2w5gpvjy65.workers.dev/tack">
-        <input type="checkbox" name="botcheck" class="dold" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Namn<input type="text" name="name" autocomplete="name" required></label>
-        <label>Mejl<input type="email" name="email" autocomplete="email" required></label>
-        <label>Meddelande<textarea name="message" rows="5" required></textarea></label>
-        <button class="knapp" type="submit">Skicka</button>
-      </form>
+    <section class="nasta" id="butik" aria-label="Butiken">
+      <p class="nasta__text">Resten av sidan byggs när riktningen är godkänd.</p>
     </section>
   </main>
 
-  <footer class="fot">
-    <p class="fot__ord" aria-hidden="true">Artera</p>
-    <div class="fot__rad">
-      <p>Artera UF · Mora</p>
-      <nav aria-label="Sidfot">
-        <a href="/kopvillkor">Köpvillkor</a>
-        <a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a>
-        <a href="/#kontakt">Kontakt</a>
-      </nav>
-      <p>© <span id="ar">2026</span></p>
-    </div>
-  </footer>
-
-  <script type="module" src="/js/main.js?v=13"></script>
+  <script type="module" src="/js/main.js?v=20"></script>
   <script type="module" src="/js/butik.js?v=13"></script>
 </body>
 </html>
