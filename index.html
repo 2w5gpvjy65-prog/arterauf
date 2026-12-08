@@ -6,17 +6,17 @@
   <title>Artera UF · Handgjord keramik från Mora</title>
   <meta name="description" content="Skålar och ljusstakar i lera, formade, målade och glaserade för hand i Mora av fyra tjejer i ett UF-företag. Betala med kort, Klarna eller Swish.">
   <meta property="og:title" content="Artera UF · Handgjord keramik från Mora">
-  <meta property="og:description" content="Skålar och ljusstakar i lera, formade och målade för hand i Mora.">
+  <meta property="og:description" content="Skålar och ljusstakar i lera, formade, målade och glaserade för hand i Mora av fyra tjejer i ett UF-företag. Betala med kort, Klarna eller Swish.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
-  <meta property="og:image" content="https://arterauf.2w5gpvjy65.workers.dev/img/og.jpg?v=8">
+  <meta property="og:image" content="https://arterauf.2w5gpvjy65.workers.dev/img/og.jpg?v=9">
   <meta property="og:url" content="https://arterauf.2w5gpvjy65.workers.dev/">
   <meta name="theme-color" content="#E9CEC2">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=21">
+  <link rel="stylesheet" href="/css/style.css?v=22">
 </head>
 <body>
   <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
@@ -28,6 +28,7 @@
         <a href="/#butik">Butik</a>
         <a href="/#sa-gor-vi">Så gör vi</a>
         <a href="/#om-oss">Om oss</a>
+        <a href="/#kontakt" class="meny__bara-mobil">Kontakt</a>
       </nav>
       <a href="/" class="logga" aria-label="Artera UF, till startsidan">
         <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".22"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
@@ -42,30 +43,161 @@
       <h1 class="hero__rubrik" id="hero-rubrik" data-hero-rubrik><span>Varje rand</span> <span>för hand.</span></h1>
 
       <div class="hero__stilleben" data-hero>
-        <figure class="hero__sak hero__sak--klase" data-hero-sak="klase">
-          <div class="hero__bild"><img src="/img/hero/klase.webp" srcset="/img/hero/klase-600.webp 600w, /img/hero/klase.webp 740w" sizes="(min-width: 960px) 26vw, 44vw" width="740" height="802" alt="Ljusstaken Klase, svarta glaserade lerkulor runt en hållare för ett kronljus" fetchpriority="high"></div>
-          <figcaption><a href="/butik/klase"><span class="hero__namn">Klase</span> <span class="hero__pris">245 kr</span></a></figcaption>
+        <figure class="hero__sak hero__sak--noret" data-hero-sak="noret">
+          <div class="hero__bild"><img src="/img/hero/noret.webp" srcset="/img/hero/noret-600.webp 600w, /img/hero/noret.webp 740w" sizes="(min-width: 960px) 24vw, 44vw" width="740" height="802" alt="Ljusstaken Noret, svarta glaserade lerkulor runt en hållare för ett kronljus" fetchpriority="high"></div>
+          <figcaption><a href="/butik/noret"><span class="hero__namn">Noret</span> <span class="hero__pris">ljusstake, 245 kr</span></a></figcaption>
         </figure>
-        <figure class="hero__sak hero__sak--sebra" data-hero-sak="sebra">
-          <div class="hero__bild"><img src="/img/hero/sebra.webp" srcset="/img/hero/sebra-600.webp 600w, /img/hero/sebra.webp 904w" sizes="(min-width: 960px) 34vw, 60vw" width="904" height="820" alt="Skålen Sebra med svarta och vita ränder målade för hand och en vågig kant" fetchpriority="high"></div>
-          <figcaption><a href="/butik/sebra"><span class="hero__namn">Sebra</span> <span class="hero__pris">295 kr</span></a></figcaption>
+        <figure class="hero__sak hero__sak--selja" data-hero-sak="selja">
+          <div class="hero__bild"><img src="/img/hero/selja.webp" srcset="/img/hero/selja-600.webp 600w, /img/hero/selja.webp 904w" sizes="(min-width: 960px) 36vw, 62vw" width="904" height="820" alt="Skålen Selja med svarta och vita ränder målade för hand och en vågig kant" fetchpriority="high"></div>
+          <figcaption><a href="/butik/selja"><span class="hero__namn">Selja</span> <span class="hero__pris">skål, 295 kr</span></a></figcaption>
         </figure>
       </div>
 
       <div class="hero__fot">
         <p class="hero__ingress">Skålar och ljusstakar i lera från Mora. Vi fyra formar, målar och glaserar varje bit själva, så ingen blir den andra helt lik.</p>
-        <div class="hero__knappar">
-          <a class="knapp" href="#butik">Till butiken <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="knapp" href="#butik">Till butiken <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+
+    <section class="butik" id="butik" aria-labelledby="butik-rubrik">
+      <div class="inre">
+        <div class="avsnitt-topp">
+          <h2 id="butik-rubrik">Två former <span>i butiken.</span></h2>
+          <p>Allt är gjort för hand i små omgångar. Formen och färgerna är som på bilderna, men ränderna och kulorna blir aldrig exakt likadana två gånger.</p>
+        </div>
+        <ul class="varor">
+        <li class="vara-ruta">
+          <a class="vara-ruta__bild" href="/butik/selja" aria-label="Selja, skål med handmålade ränder, 295 kr">
+            <img src="/img/vara/selja-1.webp" srcset="/img/vara/selja-1-500.webp 500w, /img/vara/selja-1.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="Skålen Selja snett från sidan, svarta och vita ränder och en vågig kant" loading="lazy">
+            <img class="vara-ruta__bild2" src="/img/vara/selja-3-500.webp" srcset="/img/vara/selja-3-500.webp 500w, /img/vara/selja-3.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="" loading="lazy">
+          </a>
+          <div class="vara-ruta__text">
+            <div>
+              <h3><a href="/butik/selja">Selja</a></h3>
+              <p class="vara-ruta__typ">Skål med handmålade ränder</p>
+            </div>
+            <p class="vara-ruta__pris">295 kr</p>
+          </div>
+          <button type="button" class="lank-knapp" data-lagg-i="selja">Lägg i kundvagnen</button>
+        </li>
+        <li class="vara-ruta vara-ruta--lagre">
+          <a class="vara-ruta__bild" href="/butik/noret" aria-label="Noret, ljusstake av lerkulor, 245 kr">
+            <img src="/img/vara/noret-1.webp" srcset="/img/vara/noret-1-500.webp 500w, /img/vara/noret-1.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="Ljusstaken Noret snett ovanifrån, svarta blanka lerkulor runt hållaren" loading="lazy">
+            <img class="vara-ruta__bild2" src="/img/vara/noret-2-500.webp" srcset="/img/vara/noret-2-500.webp 500w, /img/vara/noret-2.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="" loading="lazy">
+          </a>
+          <div class="vara-ruta__text">
+            <div>
+              <h3><a href="/butik/noret">Noret</a></h3>
+              <p class="vara-ruta__typ">Ljusstake av lerkulor</p>
+            </div>
+            <p class="vara-ruta__pris">245 kr</p>
+          </div>
+          <button type="button" class="lank-knapp" data-lagg-i="noret">Lägg i kundvagnen</button>
+        </li>
+        </ul>
+        <ul class="villkor">
+          <li><strong>Frakt 39 kr</strong> med PostNord</li>
+          <li><strong>Skickas inom 2 vardagar</strong></li>
+          <li><strong>Kort, Klarna eller Swish</strong></li>
+          <li><strong>14 dagars</strong> ångerrätt</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="process" id="sa-gor-vi" aria-labelledby="process-rubrik">
+      <div class="inre process__inre">
+        <div class="process__text">
+          <h2 id="process-rubrik">Från lerklump <span>till glasyr.</span></h2>
+          <ol class="steg">
+            <li><span class="steg__nr">01</span><div><h3>Kavla</h3><p>Leran kavlas ut till en jämn platta, precis som på vår logga.</p></div></li>
+            <li><span class="steg__nr">02</span><div><h3>Forma</h3><p>Plattan viks upp till en skål, eller rullas till små kulor som fogas ihop till en ljusstake.</p></div></li>
+            <li><span class="steg__nr">03</span><div><h3>Måla</h3><p>Ränderna målas en och en med pensel. Därför får varje skål sitt eget mönster.</p></div></li>
+            <li><span class="steg__nr">04</span><div><h3>Glasera och bränna</h3><p>Glasyren och bränningen i ugnen ger den blanka ytan.</p></div></li>
+          </ol>
+        </div>
+        <figure class="process__bild" data-glid>
+          <img src="/img/narbild-rander.webp" width="720" height="900" alt="Närbild på ränderna inuti Selja, målade för hand i svart och vitt" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="signatur" aria-labelledby="signatur-rubrik">
+      <div class="inre signatur__inre">
+        <figure class="signatur__bild">
+          <img src="/img/signatur-a.webp" width="1000" height="1000" alt="Undersidan av Noret med ett A målat i guld" loading="lazy">
+        </figure>
+        <div class="signatur__text">
+          <h2 id="signatur-rubrik">Vänd på den.</h2>
+          <p>Under Noret har vi målat ett A i guld, för Artera. Det är vårt sätt att signera det vi har gjort.</p>
+          <a class="lank" href="/butik/noret">Se Noret</a>
         </div>
       </div>
     </section>
 
-    <section class="nasta" id="butik" aria-label="Butiken">
-      <p class="nasta__text">Resten av sidan byggs när riktningen är godkänd.</p>
+    <section class="om" id="om-oss" aria-labelledby="om-rubrik">
+      <div class="inre">
+        <h2 id="om-rubrik" class="litet-overord">Om oss</h2>
+        <p class="om__text">Vi är fyra tjejer från Mora som driver Artera som UF-företag. Allt här har vi gjort själva, från lerklumpen till glasyren. Förut sålde vi på julmarknaden och i DM. Nu finns vi här också.</p>
+        <a class="lank" href="https://www.instagram.com/arterauf/" rel="noopener">Följ oss på Instagram, @arterauf</a>
+      </div>
+    </section>
+
+    <section class="fragor" id="fragor" aria-labelledby="fragor-rubrik">
+      <div class="inre fragor__inre">
+        <h2 id="fragor-rubrik">Bra att veta.</h2>
+        <div class="fragelista">
+          <details><summary>När kommer paketet?</summary><p>Vi skickar inom 2 vardagar efter att du betalat, med PostNord. Frakten kostar 39 kr per beställning, hur mycket du än köper.</p></details>
+          <details><summary>Hur betalar jag?</summary><p>Med kort, Klarna eller Swish i Stripes kassa. Vi ser aldrig dina kortuppgifter.</p></details>
+          <details><summary>Kan jag ångra mig?</summary><p>Ja, du har 14 dagars ångerrätt från att du fått paketet. Läs mer i <a href="/kopvillkor">köpvillkoren</a>.</p></details>
+          <details><summary>Hur sköter jag skålen och ljusstaken?</summary><p>Torka av dem med en fuktig trasa. Använd skålen till smycken, nycklar och andra småsaker, inte till mat. Låt aldrig ett tänt ljus stå utan uppsikt.</p></details>
+          <details><summary>Om något går sönder i frakten?</summary><p>Skicka en bild till oss så löser vi det. Du har tre års reklamationsrätt.</p></details>
+          <details><summary>Kan jag beställa en annan färg?</summary><p>Skriv till oss, så berättar vi vad vi kan göra.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-rubrik">
+      <div class="inre kontakt__inre">
+        <div class="kontakt__text">
+          <h2 id="kontakt-rubrik">Skriv <span>till oss.</span></h2>
+          <p>Frågor om en beställning, eller vill du ha något särskilt? Vi svarar så snart vi kan.</p>
+        </div>
+        <form class="formular" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value="DIN-WEB3FORMS-NYCKEL">
+          <input type="hidden" name="subject" value="Nytt meddelande från arterauf">
+          <input type="hidden" name="redirect" value="https://arterauf.2w5gpvjy65.workers.dev/tack">
+          <input type="checkbox" name="botcheck" class="dold" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Namn<input type="text" name="name" autocomplete="name" required></label>
+          <label>Mejl<input type="email" name="email" autocomplete="email" required></label>
+          <label>Meddelande<textarea name="message" rows="5" required></textarea></label>
+          <button class="knapp" type="submit">Skicka <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+      </div>
     </section>
   </main>
 
-  <script type="module" src="/js/main.js?v=21"></script>
-  <script type="module" src="/js/butik.js?v=13"></script>
+  <footer class="fot">
+    <div class="fot__inre">
+      <div class="fot__topp">
+        <p class="fot__rad">Handgjord keramik<br>från Mora.</p>
+        <nav class="fot__lankar" aria-label="Sidfot">
+          <a href="/#butik">Butik</a>
+          <a href="/#sa-gor-vi">Så gör vi</a>
+          <a href="/#om-oss">Om oss</a>
+          <a href="/#kontakt">Kontakt</a>
+          <a href="/kopvillkor">Köpvillkor</a>
+          <a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+      <p class="fot__ord" aria-hidden="true">Artera</p>
+      <div class="fot__botten">
+        <p>Artera UF · Ung Företagsamhet · Mora · © <span id="ar">2026</span></p>
+        <p>Sidan är gjord av <a href="https://elevorauf.se" rel="noopener">Elevora UF</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js?v=22"></script>
+  <script type="module" src="/js/butik.js?v=22"></script>
 </body>
 </html>

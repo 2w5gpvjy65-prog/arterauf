@@ -39,7 +39,7 @@ if (document.body.hasAttribute('data-rensa-kundvagn')) {
 const scen = document.querySelector('[data-hero]');
 if (scen && !lugn) {
   const bild = (n) => scen.querySelector(`[data-hero-sak="${n}"] .hero__bild`);
-  const sebra = bild('sebra'), klase = bild('klase');
+  const selja = bild('selja'), noret = bild('noret');
   const rubrik = document.querySelector('[data-hero-rubrik]');
   const mal = { p: 0, x: 0, y: 0 }, nu = { p: 0, x: 0, y: 0 };
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -50,8 +50,10 @@ if (scen && !lugn) {
     nu.x = lerp(nu.x, mal.x, 0.06);
     nu.y = lerp(nu.y, mal.y, 0.06);
     const { p, x, y } = nu;
-    if (sebra) sebra.style.transform = `translate3d(${(x * 12).toFixed(2)}px, ${(-p * 140 + y * 8).toFixed(2)}px, 0) rotate(${(lerp(-1, 8, p) + x * 1.2).toFixed(3)}deg) scale(${lerp(1, 1.06, p).toFixed(4)})`;
-    if (klase) klase.style.transform = `translate3d(${(x * 6).toFixed(2)}px, ${(-p * 70 + y * 4).toFixed(2)}px, 0) rotate(${(lerp(0, -5, p) + x * 0.6).toFixed(3)}deg)`;
+    // med en 3D-skanning (js/hero3d.js) vrids föremålet i 3D i stället, så här flyttas det bara
+    const vrid = (el, grader) => (el.classList.contains('har-3d') ? 0 : grader).toFixed(3);
+    if (selja) selja.style.transform = `translate3d(${(x * 12).toFixed(2)}px, ${(-p * 140 + y * 8).toFixed(2)}px, 0) rotate(${vrid(selja, lerp(-1, 8, p) + x * 1.2)}deg) scale(${lerp(1, 1.06, p).toFixed(4)})`;
+    if (noret) noret.style.transform = `translate3d(${(x * 6).toFixed(2)}px, ${(-p * 70 + y * 4).toFixed(2)}px, 0) rotate(${vrid(noret, lerp(0, -5, p) + x * 0.6)}deg)`;
     if (rubrik) rubrik.style.transform = `translate3d(0, ${(p * 60).toFixed(2)}px, 0)`;
     if (Math.abs(mal.p - nu.p) > 0.0005 || Math.abs(mal.x - nu.x) > 0.001 || Math.abs(mal.y - nu.y) > 0.001) be();
   };
@@ -73,4 +75,31 @@ if (scen && !lugn) {
     }, { passive: true });
   }
   rita();
+}
+
+// Bilder med data-glid glider lite långsammare än sidan (bara när rörelse är okej)
+const glid = [...document.querySelectorAll('[data-glid] img')];
+if (glid.length && !lugn) {
+  let raf = 0;
+  const rita = () => {
+    raf = 0;
+    const vh = window.innerHeight;
+    glid.forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1..1
+      img.style.transform = `translate3d(0, ${(p * 6).toFixed(2)}%, 0) scale(1.14)`;
+    });
+  };
+  const be = () => { if (!raf) raf = requestAnimationFrame(rita); };
+  window.addEventListener('scroll', be, { passive: true });
+  window.addEventListener('resize', be);
+  be();
+}
+
+// 3D-skanning i heron: laddas bara om en figur har data-modell, och först när sidan har visats
+if (document.querySelector('[data-hero] [data-modell]')) {
+  const ladda = () => import('./hero3d.js?v=1').catch(() => {});
+  if (document.readyState === 'complete') setTimeout(ladda, 60);
+  else window.addEventListener('load', () => setTimeout(ladda, 60), { once: true });
 }

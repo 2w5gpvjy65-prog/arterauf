@@ -5,52 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sidan finns inte · Artera UF</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#EEECE7">
+  <meta name="description" content="Sidan finns inte.">
+  <meta property="og:title" content="Sidan finns inte · Artera UF">
+  <meta property="og:description" content="Sidan finns inte.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:image" content="https://arterauf.2w5gpvjy65.workers.dev/img/og.jpg?v=9">
+  <meta property="og:url" content="https://arterauf.2w5gpvjy65.workers.dev/404">
+  <meta name="theme-color" content="#E9CEC2">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=13">
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=22">
 </head>
-<body>
+<body class="sida-gradde">
   <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
 
   <header class="huvud">
     <div class="huvud__inre">
-      <a href="/" class="logga" aria-label="Artera UF, till startsidan">
-        <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".2"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
-        <span class="logga__ord">Artera</span>
-      </a>
       <button class="huvud__menyknapp" id="menyKnapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
       <nav class="meny" id="meny" aria-label="Huvudmeny">
         <a href="/#butik">Butik</a>
         <a href="/#sa-gor-vi">Så gör vi</a>
         <a href="/#om-oss">Om oss</a>
-        <a href="/#fragor">Frågor</a>
-        <button type="button" class="meny__vagn" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span data-kv-antal></span></button>
+        <a href="/#kontakt" class="meny__bara-mobil">Kontakt</a>
       </nav>
+      <a href="/" class="logga" aria-label="Artera UF, till startsidan">
+        <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".22"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
+        <span class="logga__ord">Artera</span>
+      </a>
+      <button type="button" class="vagnknapp" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span class="vagnknapp__antal" data-kv-antal></span></button>
     </div>
   </header>
 
-  <main id="innehall" class="enkel">
+  <main id="innehall" class="enkel enkel--mitt">
     <h1>Sidan finns inte.</h1>
-    <p class="ingress">Länken kan vara fel, eller så har sidan flyttats. Skålen och ljusstaken hittar du i butiken.</p>
-    <a href="/#butik" class="knapp">Till butiken</a>
+    <p class="ingress">Länken kan vara fel, eller så har sidan flyttats. Selja och Noret hittar du i butiken.</p>
+    <a href="/#butik" class="knapp">Till butiken <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </main>
 
   <footer class="fot">
-    <p class="fot__ord" aria-hidden="true">Artera</p>
-    <div class="fot__rad">
-      <p>Artera UF · Mora</p>
-      <nav aria-label="Sidfot">
-        <a href="/kopvillkor">Köpvillkor</a>
-        <a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a>
-        <a href="/#kontakt">Kontakt</a>
-      </nav>
-      <p>© <span id="ar">2026</span></p>
+    <div class="fot__inre">
+      <div class="fot__topp">
+        <p class="fot__rad">Handgjord keramik<br>från Mora.</p>
+        <nav class="fot__lankar" aria-label="Sidfot">
+          <a href="/#butik">Butik</a>
+          <a href="/#sa-gor-vi">Så gör vi</a>
+          <a href="/#om-oss">Om oss</a>
+          <a href="/#kontakt">Kontakt</a>
+          <a href="/kopvillkor">Köpvillkor</a>
+          <a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+      <p class="fot__ord" aria-hidden="true">Artera</p>
+      <div class="fot__botten">
+        <p>Artera UF · Ung Företagsamhet · Mora · © <span id="ar">2026</span></p>
+        <p>Sidan är gjord av <a href="https://elevorauf.se" rel="noopener">Elevora UF</a></p>
+      </div>
     </div>
   </footer>
 
-  <script type="module" src="/js/main.js?v=13"></script>
-  <script type="module" src="/js/butik.js?v=13"></script>
+  <script type="module" src="/js/main.js?v=22"></script>
+  <script type="module" src="/js/butik.js?v=22"></script>
 </body>
 </html>

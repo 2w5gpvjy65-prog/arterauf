@@ -94,7 +94,7 @@ function rad(r) {
 
 function rita() {
   const n = antalVaror();
-  document.querySelectorAll('[data-kv-antal]').forEach(e => { e.textContent = n ? `(${n})` : ''; });
+  document.querySelectorAll('[data-kv-antal]').forEach(e => { e.textContent = n ? String(n) : ''; });
   document.querySelectorAll('[data-kv-oppna]').forEach(e => e.setAttribute('aria-label', n ? `Kundvagn, ${n} ${n === 1 ? 'vara' : 'varor'}` : 'Kundvagn, tom'));
   lista.replaceChildren(...vagn.map(rad));
   const sum = vagn.reduce((s, r) => s + KATALOG[r.id].pris * r.antal, 0);
@@ -176,21 +176,14 @@ document.querySelectorAll('[data-lagg-i]').forEach(k => k.addEventListener('clic
 }));
 
 // ---------- Galleriet på produktsidan ----------
-// Tryck på en liten bild så blir den den stora. "3D" visar den levande modellen (js/form3d.js) i stället.
+// Tryck på en liten bild så blir den den stora.
 document.querySelectorAll('.galleri').forEach(gal => {
-  const stor = gal.querySelector('.galleri__foto'), stage = gal.querySelector('.galleri__3d');
+  const stor = gal.querySelector('.galleri__foto');
   const knappar = [...gal.querySelectorAll('[data-vy]')];
   knappar.forEach(k => k.addEventListener('click', () => {
     knappar.forEach(x => x.setAttribute('aria-pressed', String(x === k)));
-    const tre = k.dataset.vy === '3d';
-    stage.hidden = !tre;
-    stor.hidden = tre;
-    // 3D-modellen laddas först när någon vill se den
-    if (tre && !stage.dataset.laddad) { stage.dataset.laddad = '1'; import('./form3d.js?v=3').catch(() => {}); }
-    if (!tre) {
-      stor.src = k.dataset.vy;
-      stor.alt = k.querySelector('img')?.alt || '';
-    }
+    stor.src = k.dataset.vy;
+    stor.alt = (k.getAttribute('aria-label') || '').replace(/^Visa bild: /, '');
   }));
 });
 
