@@ -27,18 +27,18 @@ export function sessionParams(rader, origin, tillbaka) {
     locale: 'sv',
     // Managed Payments måste vara av, annars blockeras Swish och fysiska varor (se CLAUDE.md)
     managed_payments: { enabled: false },
-    line_items: rader.map(({ id, farg, antal }) => {
-      const p = KATALOG[id], s = farg === Object.keys(p.farger)[0] ? '' : '-' + farg;
+    line_items: rader.map(({ id, antal }) => {
+      const p = KATALOG[id];
       return {
         quantity: antal,
         price_data: {
           currency: 'sek',
           unit_amount: p.pris * 100,
           product_data: {
-            name: `${p.namn}, ${p.farger[farg].toLowerCase()}`,
-            description: `${p.typ}. Handgjort i Mora.`,
-            images: [`${origin}/img/stripe-${id}${s}.jpg`],
-            metadata: { fat: id, farg },
+            name: p.namn,
+            description: `${p.typ}. Handgjord i Mora.`,
+            images: [`${origin}${p.stripe}`],
+            metadata: { produkt: id },
           },
         },
       };
@@ -59,7 +59,7 @@ export function sessionParams(rader, origin, tillbaka) {
   };
 }
 
-// Kontrollerar kundvagnen: bara fat och färger som finns, 1–10 av varje, högst 20 rader
+// Kontrollerar kundvagnen: bara produkter som finns, 1–10 av varje, högst 20 rader
 export function rensa(body) {
   const rader = Array.isArray(body && body.rader) ? body.rader : [];
   if (!rader.length || rader.length > 20) return null;
@@ -67,8 +67,9 @@ export function rensa(body) {
   for (const r of rader) {
     const p = r && KATALOG[r.id];
     const antal = Number(r && r.antal);
-    if (!p || !Object.prototype.hasOwnProperty.call(p.farger, r.farg) || !Number.isInteger(antal) || antal < 1 || antal > 10) return null;
-    ut.push({ id: r.id, farg: r.farg, antal });
+    if (!p || !Object.prototype.hasOwnProperty.call(KATALOG, r.id) || !Number.isInteger(antal) || antal < 1 || antal > 10) return null;
+    if (ut.some(x => x.id === r.id)) return null;
+    ut.push({ id: r.id, antal });
   }
   return ut;
 }

@@ -3,323 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artera UF – handgjorda keramikfat från Mora</title>
-  <meta name="description" content="Handgjorda keramikfat från Mora. Fyra tjejer i ett UF-företag kavlar, formar och glaserar varje fat för hand. Betala med kort, Klarna eller Swish.">
-  <meta property="og:title" content="Artera UF – handgjorda keramikfat från Mora">
-  <meta property="og:description" content="Varje fat är kavlat, format och glaserat för hand i Mora. Inga två blir exakt likadana.">
+  <title>Artera UF · Handgjord keramik från Mora</title>
+  <meta name="description" content="Skålar och ljusstakar i lera, formade, målade och glaserade för hand i Mora av fyra tjejer i ett UF-företag. Betala med kort, Klarna eller Swish.">
+  <meta property="og:title" content="Artera UF · Handgjord keramik från Mora">
+  <meta property="og:description" content="Skålar och ljusstakar i lera, formade, målade och glaserade för hand i Mora av fyra tjejer i ett UF-företag. Betala med kort, Klarna eller Swish.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
-  <meta property="og:image" content="https://arterauf.2w5gpvjy65.workers.dev/img/og.jpg?v=5">
+  <meta property="og:image" content="https://arterauf.2w5gpvjy65.workers.dev/img/og.jpg?v=9">
   <meta property="og:url" content="https://arterauf.2w5gpvjy65.workers.dev/">
-  <meta name="theme-color" content="#F0E8DD">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Marcellus&family=Reenie+Beanie&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10">
-  <link rel="modulepreload" href="js/vendor/three.js">
+  <meta name="theme-color" content="#E9CEC2">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=23">
 </head>
 <body>
+  <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
 
-  <header class="header">
-    <div class="wrap header__inner">
-      <a href="./" class="logo" aria-label="Artera UF, till startsidan">
-        <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="#CFC0B0"/><g transform="rotate(-24 32 27)"><rect x="3" y="25" width="11" height="4.4" rx="2.2" fill="#C9A47F"/><rect x="50" y="25" width="11" height="4.4" rx="2.2" fill="#C9A47F"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7" fill="#D9BC9E" stroke="#A8825F" stroke-width="1.4"/></g></svg>
-        <span class="logo__word">Artera<span class="logo__uf">UF</span></span>
-      </a>
-      <nav class="nav" id="nav" aria-label="Huvudmeny">
-        <a href="#faten">Faten</a>
-        <a href="#sa-gor-vi">Så gör vi</a>
-        <a href="#om">Om oss</a>
-        <a href="#kontakt">Kontakt</a>
+  <header class="huvud">
+    <div class="huvud__inre">
+      <button class="huvud__menyknapp" id="menyKnapp" type="button" aria-expanded="false" aria-controls="meny">Meny</button>
+      <nav class="meny" id="meny" aria-label="Huvudmeny">
+        <a href="/#butik">Butik</a>
+        <a href="/#sa-gor-vi">Så gör vi</a>
+        <a href="/#om-oss">Om oss</a>
+        <a href="/#kontakt" class="meny__bara-mobil">Kontakt</a>
       </nav>
-      <button class="kv-knapp" type="button" data-kv-oppna aria-label="Kundvagn" aria-controls="kundvagn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1.1 11.2a1 1 0 0 1-1 .8H7.6a1 1 0 0 1-1-.8L5.5 8.5z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
-        <span class="kv-knapp__text">Kundvagn</span>
-        <span class="kv-knapp__antal" data-kv-antal hidden>0</span>
-      </button>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Öppna meny">
-        <span></span><span></span>
-      </button>
+      <a href="/" class="logga" aria-label="Artera UF, till startsidan">
+        <svg class="logga__tecken" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 38c1-6 7-10 15-10s16 2 24 1 11 4 11 10-2 13-9 15-18 1-27 1S9 54 7 49s-1-6 0-11z" fill="currentColor" opacity=".22"/><g transform="rotate(-24 32 27)" fill="currentColor"><rect x="3" y="25" width="11" height="4.4" rx="2.2"/><rect x="50" y="25" width="11" height="4.4" rx="2.2"/><rect x="12" y="21.5" width="40" height="11.4" rx="5.7"/></g></svg>
+        <span class="logga__ord">Artera</span>
+      </a>
+      <button type="button" class="vagnknapp" data-kv-oppna aria-label="Kundvagn, tom">Kundvagn <span class="vagnknapp__antal" data-kv-antal></span></button>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero__grid">
-        <div class="hero__text">
-          <h1>Handgjorda keramikfat från Mora</h1>
-          <p class="lead">Vi är fyra tjejer som kavlar, formar och glaserar varje fat själva. Därför blir inga två exakt likadana.</p>
-          <div class="hero__actions">
-            <a href="#faten" class="btn">Se faten</a>
-            <a href="#sa-gor-vi" class="textlink">Så gör vi ett fat</a>
-          </div>
-        </div>
-        <div class="hero__panel">
-          <!-- 3D-fat: js/fat3d.js ritar Vika och Hemus här. Bilden visas om WebGL saknas. -->
-          <div class="stage hero__stage" data-fat="vika+hemus" data-kind="hero">
-            <img class="stage__bg" src="img/bord-hero.webp" alt="" width="1375" height="1144">
-            <img class="stage__img" src="img/hero-faten.webp" alt="Två handgjorda keramikfat: Vika, vit med rosa marmorering, och Hemus, salviagrön" width="1400" height="1400">
-          </div>
-          <p class="note hero__note" aria-hidden="true">dra i faten så snurrar de</p>
-          <p class="tag">Vika och Hemus</p>
-        </div>
+  <main id="innehall">
+    <section class="hero" aria-labelledby="hero-rubrik">
+      <h1 class="hero__rubrik" id="hero-rubrik" data-hero-rubrik><span>Varje rand</span> <span>för hand.</span></h1>
+
+      <div class="hero__stilleben" data-hero>
+        <figure class="hero__sak hero__sak--noret" data-hero-sak="noret">
+          <div class="hero__bild"><img src="/img/hero/noret.webp" srcset="/img/hero/noret-600.webp 600w, /img/hero/noret.webp 740w" sizes="(min-width: 960px) 24vw, 44vw" width="740" height="696" alt="Ljusstaken Noret, svarta glaserade lerkulor runt en hållare för ett kronljus" fetchpriority="high"></div>
+          <figcaption><a href="/butik/noret"><span class="hero__namn">Noret</span> <span class="hero__pris">ljusstake, 245 kr</span></a></figcaption>
+        </figure>
+        <figure class="hero__sak hero__sak--selja" data-hero-sak="selja">
+          <div class="hero__bild"><img src="/img/hero/selja.webp" srcset="/img/hero/selja-600.webp 600w, /img/hero/selja.webp 904w" sizes="(min-width: 960px) 36vw, 62vw" width="904" height="789" alt="Skålen Selja med svarta och vita ränder målade för hand och en vågig kant" fetchpriority="high"></div>
+          <figcaption><a href="/butik/selja"><span class="hero__namn">Selja</span> <span class="hero__pris">skål, 295 kr</span></a></figcaption>
+        </figure>
+      </div>
+
+      <div class="hero__fot">
+        <p class="hero__ingress">Skålar och ljusstakar i lera från Mora. Vi fyra formar, målar och glaserar varje bit själva, så ingen blir den andra helt lik.</p>
+        <a class="knapp" href="#butik">Till butiken <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </section>
 
-    <!-- PRODUKTER: varje fat finns i tre färger och leder till sin produktsida i fat/. "Lägg i kundvagnen" sköts av js/butik.js,
-         priserna finns i js/katalog.js och kassan skapas hos Stripe av worker/index.js. Se "Betalning" i CLAUDE.md. -->
-    <section class="faten" id="faten">
-      <div class="wrap faten__grid">
-        <div class="faten__head">
-          <h2>Faten</h2>
-          <p>Fyra former, var och en i tre glasyrer. Tryck på ett fat för att se det från alla håll. Varje fat är gjort för hand, så ditt blir lite olikt det du ser här.</p>
-          <ul class="faten__fakta">
-            <li><b>Frakt 39 kr</b>PostNord, vi skickar inom 2 vardagar</li>
-            <li><b>Kort, Klarna eller Swish</b>i Stripes säkra kassa</li>
-            <li><b>14 dagars ångerrätt</b>allt står i <a href="kopvillkor.html">köpvillkoren</a></li>
-          </ul>
-          <p class="note faten__note" aria-hidden="true">inga två blir exakt lika</p>
+    <section class="butik" id="butik" aria-labelledby="butik-rubrik">
+      <div class="inre">
+        <div class="avsnitt-topp">
+          <h2 id="butik-rubrik">Två former <span>i butiken.</span></h2>
+          <p>Allt är gjort för hand i små omgångar. Formen och färgerna är som på bilderna, men ränderna och kulorna blir aldrig exakt likadana två gånger.</p>
         </div>
-
-        <ul class="butik">
-          <li class="vara" data-vara="vika" data-vald="rosa">
-            <a class="vara__bild" href="fat/vika" data-farglank aria-label="Vika, 349 kr">
-              <img data-bild="foto" src="img/foto-vika.webp" alt="Vika, stort vågigt keramikfat i vit glasyr med marmorering och svarta prickar" width="697" height="549" loading="lazy">
-            </a>
-            <div class="vara__info">
-              <h3><a href="fat/vika" data-farglank>Vika</a></h3>
-              <p class="vara__pris">349 kr</p>
-              <p class="vara__text">Stort vågigt fat</p>
+        <ul class="varor">
+        <li class="vara-ruta">
+          <a class="vara-ruta__bild" href="/butik/selja" aria-label="Selja, skål med handmålade ränder, 295 kr">
+            <img src="/img/vara/selja-1.webp" srcset="/img/vara/selja-1-500.webp 500w, /img/vara/selja-1.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="Skålen Selja snett från sidan, svarta och vita ränder och en vågig kant" loading="lazy">
+            <img class="vara-ruta__bild2" src="/img/vara/selja-3-500.webp" srcset="/img/vara/selja-3-500.webp 500w, /img/vara/selja-3.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="" loading="lazy">
+          </a>
+          <div class="vara-ruta__text">
+            <div>
+              <h3><a href="/butik/selja">Selja</a></h3>
+              <p class="vara-ruta__typ">Skål med handmålade ränder</p>
             </div>
-            <div class="vara__val">
-              <div class="vara__farger">
-                <div class="prover prover--sma" role="group" aria-label="Färg på Vika">
-                <button type="button" class="prov" data-farg="rosa" data-glasyr="Blank, vit med rosa marmorering" aria-pressed="true" aria-label="Rosa marmor"><img src="img/prov-vika-rosa.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="bla" data-glasyr="Blank, vit med blå marmorering" aria-pressed="false" aria-label="Blå marmor"><img src="img/prov-vika-bla.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="salvia" data-glasyr="Blank, vit med grön marmorering" aria-pressed="false" aria-label="Grön marmor"><img src="img/prov-vika-salvia.webp" alt="" width="96" height="96"></button>
-              </div>
-                <span class="vara__fargnamn" data-fargnamn>Rosa marmor</span>
-              </div>
-              <button type="button" class="vara__lagg" data-lagg-i>Lägg i kundvagnen</button>
+            <p class="vara-ruta__pris">295 kr</p>
+          </div>
+          <button type="button" class="lank-knapp" data-lagg-i="selja">Lägg i kundvagnen</button>
+        </li>
+        <li class="vara-ruta vara-ruta--lagre">
+          <a class="vara-ruta__bild" href="/butik/noret" aria-label="Noret, ljusstake av lerkulor, 245 kr">
+            <img src="/img/vara/noret-1.webp" srcset="/img/vara/noret-1-500.webp 500w, /img/vara/noret-1.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="Ljusstaken Noret snett ovanifrån, svarta blanka lerkulor runt hållaren" loading="lazy">
+            <img class="vara-ruta__bild2" src="/img/vara/noret-2-500.webp" srcset="/img/vara/noret-2-500.webp 500w, /img/vara/noret-2.webp 1000w" sizes="(min-width: 960px) 34vw, 92vw" width="1000" height="1250" alt="" loading="lazy">
+          </a>
+          <div class="vara-ruta__text">
+            <div>
+              <h3><a href="/butik/noret">Noret</a></h3>
+              <p class="vara-ruta__typ">Ljusstake av lerkulor</p>
             </div>
-          </li>
-          <li class="vara" data-vara="gesunda" data-vald="sand">
-            <a class="vara__bild" href="fat/gesunda" data-farglank aria-label="Gesunda, 329 kr">
-              <img data-bild="foto" src="img/foto-gesunda.webp" alt="Gesunda, långt vågigt serveringsfat i blank glasyr med prickar" width="697" height="549" loading="lazy">
-            </a>
-            <div class="vara__info">
-              <h3><a href="fat/gesunda" data-farglank>Gesunda</a></h3>
-              <p class="vara__pris">329 kr</p>
-              <p class="vara__text">Långt serveringsfat</p>
-            </div>
-            <div class="vara__val">
-              <div class="vara__farger">
-                <div class="prover prover--sma" role="group" aria-label="Färg på Gesunda">
-                <button type="button" class="prov" data-farg="sand" data-glasyr="Blank, sand med prickar" aria-pressed="true" aria-label="Sand"><img src="img/prov-gesunda-sand.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="kritvit" data-glasyr="Blank, kritvit med prickar" aria-pressed="false" aria-label="Kritvit"><img src="img/prov-gesunda-kritvit.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="rose" data-glasyr="Blank, rosé med prickar" aria-pressed="false" aria-label="Rosé"><img src="img/prov-gesunda-rose.webp" alt="" width="96" height="96"></button>
-              </div>
-                <span class="vara__fargnamn" data-fargnamn>Sand</span>
-              </div>
-              <button type="button" class="vara__lagg" data-lagg-i>Lägg i kundvagnen</button>
-            </div>
-          </li>
-          <li class="vara" data-vara="siljan" data-vald="dimbla">
-            <a class="vara__bild" href="fat/siljan" data-farglank aria-label="Siljan, 249 kr">
-              <img data-bild="foto" src="img/foto-siljan.webp" alt="Siljan, runt keramikfat med vågiga kanter i blank glasyr" width="697" height="549" loading="lazy">
-            </a>
-            <div class="vara__info">
-              <h3><a href="fat/siljan" data-farglank>Siljan</a></h3>
-              <p class="vara__pris">249 kr</p>
-              <p class="vara__text">Runt vågigt fat</p>
-            </div>
-            <div class="vara__val">
-              <div class="vara__farger">
-                <div class="prover prover--sma" role="group" aria-label="Färg på Siljan">
-                <button type="button" class="prov" data-farg="dimbla" data-glasyr="Blank, dimblå med prickar" aria-pressed="true" aria-label="Dimblå"><img src="img/prov-siljan-dimbla.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="salvia" data-glasyr="Blank, salviagrön med prickar" aria-pressed="false" aria-label="Salviagrön"><img src="img/prov-siljan-salvia.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="rose" data-glasyr="Blank, rosé med prickar" aria-pressed="false" aria-label="Rosé"><img src="img/prov-siljan-rose.webp" alt="" width="96" height="96"></button>
-              </div>
-                <span class="vara__fargnamn" data-fargnamn>Dimblå</span>
-              </div>
-              <button type="button" class="vara__lagg" data-lagg-i>Lägg i kundvagnen</button>
-            </div>
-          </li>
-          <li class="vara" data-vara="hemus" data-vald="salvia">
-            <a class="vara__bild" href="fat/hemus" data-farglank aria-label="Hemus, 179 kr">
-              <img data-bild="foto" src="img/foto-hemus.webp" alt="Hemus, litet vågigt keramikfat i blank glasyr" width="697" height="549" loading="lazy">
-            </a>
-            <div class="vara__info">
-              <h3><a href="fat/hemus" data-farglank>Hemus</a></h3>
-              <p class="vara__pris">179 kr</p>
-              <p class="vara__text">Litet vågigt fat</p>
-            </div>
-            <div class="vara__val">
-              <div class="vara__farger">
-                <div class="prover prover--sma" role="group" aria-label="Färg på Hemus">
-                <button type="button" class="prov" data-farg="salvia" data-glasyr="Blank, salviagrön med prickar" aria-pressed="true" aria-label="Salviagrön"><img src="img/prov-hemus-salvia.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="dimbla" data-glasyr="Blank, dimblå med prickar" aria-pressed="false" aria-label="Dimblå"><img src="img/prov-hemus-dimbla.webp" alt="" width="96" height="96"></button>
-                <button type="button" class="prov" data-farg="kritvit" data-glasyr="Blank, kritvit med prickar" aria-pressed="false" aria-label="Kritvit"><img src="img/prov-hemus-kritvit.webp" alt="" width="96" height="96"></button>
-              </div>
-                <span class="vara__fargnamn" data-fargnamn>Salviagrön</span>
-              </div>
-              <button type="button" class="vara__lagg" data-lagg-i>Lägg i kundvagnen</button>
-            </div>
-          </li>
+            <p class="vara-ruta__pris">245 kr</p>
+          </div>
+          <button type="button" class="lank-knapp" data-lagg-i="noret">Lägg i kundvagnen</button>
+        </li>
+        </ul>
+        <ul class="villkor">
+          <li><strong>Frakt 39 kr</strong> med PostNord</li>
+          <li><strong>Skickas inom 2 vardagar</strong></li>
+          <li><strong>Kort, Klarna eller Swish</strong></li>
+          <li><strong>14 dagars</strong> ångerrätt</li>
         </ul>
       </div>
     </section>
 
-    <section class="glasyr" aria-labelledby="glasyr-rubrik">
-      <div class="wrap glasyr__head">
-        <h2 id="glasyr-rubrik">På nära håll</h2>
-        <p>Prickarna kommer från järn i leran som tränger upp genom glasyren i ugnen. Därför får varje fat sitt eget mönster.</p>
-      </div>
-      <div class="wrap">
-        <ul class="glasyr__list">
-          <li><img src="img/foto-vika-detalj.webp" alt="Närbild på vit glasyr med rosa marmorering och svarta prickar" width="300" height="300" loading="lazy"><span class="glasyr__cap"><b>Vika</b>Vit med rosa marmor</span></li>
-          <li><img src="img/foto-gesunda-detalj.webp" alt="Närbild på sandfärgad glasyr med mörka och ljusa prickar" width="300" height="300" loading="lazy"><span class="glasyr__cap"><b>Gesunda</b>Sand med prickar</span></li>
-          <li><img src="img/foto-siljan-detalj.webp" alt="Närbild på dimblå glasyr med prickar" width="300" height="300" loading="lazy"><span class="glasyr__cap"><b>Siljan</b>Dimblå</span></li>
-          <li><img src="img/foto-hemus-detalj.webp" alt="Närbild på salviagrön glasyr med prickar" width="300" height="300" loading="lazy"><span class="glasyr__cap"><b>Hemus</b>Salviagrön</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="process" id="sa-gor-vi">
-      <div class="wrap process__intro">
-        <h2>Så gör vi ett fat</h2>
-        <p>Från lerklump till färdigt fat tar det ett par veckor. Scrolla för att följa ett av dem genom alla steg.</p>
-      </div>
-      <div class="process__grid">
-        <!-- Fatet ritas av js/fat3d.js ovanpå fotot av verkstadsbordet och går igenom stegen i sin egen lugna takt -->
-        <div class="stage process__stage" data-fat="siljan" data-kind="process">
-          <img class="stage__bg" src="img/verkstad.webp" alt="" width="1754" height="897" loading="lazy">
-          <img class="stage__img" src="img/fat-siljan.webp" alt="" width="1000" height="1000" loading="lazy">
-        </div>
-        <div class="wrap process__wrap">
-          <ol class="process__steps">
-            <li class="step">
-              <div class="step__body">
-                <span class="step__no" aria-hidden="true">1</span>
-                <h3>Kavla</h3>
-                <p>Vi kavlar ut leran till en jämn platta, ungefär en halv centimeter tjock. Det är därför det ligger en kavel i vår logga.</p>
-              </div>
-            </li>
-            <li class="step">
-              <div class="step__body">
-                <span class="step__no" aria-hidden="true">2</span>
-                <h3>Forma och stämpla</h3>
-                <p>Vi skär ut formen för hand och lägger plattan över en form, så att den får sina vågor. Under varje fat trycker vi in vår stämpel.</p>
-              </div>
-            </li>
-            <li class="step">
-              <div class="step__body">
-                <span class="step__no" aria-hidden="true">3</span>
-                <h3>Torka och bränna</h3>
-                <p>Fatet torkar långsamt i ungefär en vecka, från kanterna och inåt. Sedan bränns det en första gång och blir hårt och ljust.</p>
-              </div>
-            </li>
-            <li class="step">
-              <div class="step__body">
-                <span class="step__no" aria-hidden="true">4</span>
-                <h3>Glasera</h3>
-                <p>Vi doppar fatet i glasyr. Innan den andra bränningen är glasyren blek och matt, nästan som krita.</p>
-              </div>
-            </li>
-            <li class="step">
-              <div class="step__body">
-                <span class="step__no" aria-hidden="true">5</span>
-                <h3>Bränna igen</h3>
-                <p>I den andra bränningen, på över tusen grader, smälter glasyren till en hård yta och får sin riktiga färg. Sedan är fatet klart.</p>
-              </div>
-            </li>
+    <section class="process" id="sa-gor-vi" aria-labelledby="process-rubrik">
+      <div class="inre process__inre">
+        <div class="process__text">
+          <h2 id="process-rubrik">Från lerklump <span>till glasyr.</span></h2>
+          <ol class="steg">
+            <li><span class="steg__nr">01</span><div><h3>Kavla</h3><p>Leran kavlas ut till en jämn platta, precis som på vår logga.</p></div></li>
+            <li><span class="steg__nr">02</span><div><h3>Forma</h3><p>Plattan viks upp till en skål, eller rullas till små kulor som fogas ihop till en ljusstake.</p></div></li>
+            <li><span class="steg__nr">03</span><div><h3>Måla</h3><p>Ränderna målas en och en med pensel. Därför får varje skål sitt eget mönster.</p></div></li>
+            <li><span class="steg__nr">04</span><div><h3>Glasera och bränna</h3><p>Glasyren och bränningen i ugnen ger den blanka ytan.</p></div></li>
           </ol>
         </div>
-      </div>
-    </section>
-
-    <section class="om" id="om">
-      <div class="wrap om__grid">
-        <figure class="om__bild">
-          <img src="img/stampel.webp?v=2" alt="Arteras stämpel intryckt i leran under ett fat" width="1254" height="1254" loading="lazy">
-          <figcaption>Vår stämpel sitter under varje fat.</figcaption>
+        <figure class="process__bild" data-glid>
+          <img src="/img/narbild-rander.webp" width="720" height="900" alt="Närbild på ränderna inuti Selja, målade för hand i svart och vitt" loading="lazy">
         </figure>
-        <div class="om__text">
-          <h2>Vi som gör faten</h2>
-          <p>Artera är ett UF-företag från Mora. Vi är Meja, Nora, Embla och Lilly, och vi gör varje fat själva, från lerklump till glasyr.</p>
-          <p>Eftersom allt görs för hand blir faten lite olika. En kant kan luta åt ena hållet och glasyren kan rinna längre ner på ett fat än på ett annat. Vi tycker att det är just det som gör dem fina.</p>
-          <p>Nya fat visar vi först på Instagram, <a href="https://www.instagram.com/arterauf/" rel="noopener">@arterauf</a>.</p>
-          <p class="note om__sign" aria-hidden="true">Meja, Nora, Embla &amp; Lilly</p>
+      </div>
+    </section>
+
+    <section class="signatur" aria-labelledby="signatur-rubrik">
+      <div class="inre signatur__inre">
+        <figure class="signatur__bild">
+          <img src="/img/signatur-a.webp" width="1000" height="1000" alt="Undersidan av Noret med ett A målat i guld" loading="lazy">
+        </figure>
+        <div class="signatur__text">
+          <h2 id="signatur-rubrik">Vänd på den.</h2>
+          <p>Under Noret har vi målat ett A i guld, för Artera. Det är vårt sätt att signera det vi har gjort.</p>
+          <a class="lank" href="/butik/noret">Se Noret</a>
         </div>
       </div>
     </section>
 
-    <section class="faq" id="fragor">
-      <div class="wrap faq__grid">
-        <h2>Frågor och svar</h2>
-        <div class="faq__list">
-          <details>
-            <summary>När kommer mitt fat?</summary>
-            <p>Vi skickar inom 2 vardagar med PostNord, väl inpackat. Frakten kostar 39 kr och vi skickar bara inom Sverige.</p>
-          </details>
-          <details>
-            <summary>Hur betalar jag?</summary>
-            <p>Med kort, Klarna eller Swish. Du lägger faten i kundvagnen och betalar i en säker kassa hos Stripe. Vi ser aldrig dina kortuppgifter, och kvittot kommer till din mejl.</p>
-          </details>
-          <details>
-            <summary>Ser mitt fat ut exakt som på bilden?</summary>
-            <p>Nästan. Varje fat är gjort för hand, så formen och glasyren skiljer sig lite från fat till fat.</p>
-          </details>
-          <details>
-            <summary>Hur sköter jag fatet?</summary>
-            <p>Diska det för hand med lite diskmedel och låt det torka. Undvik att tappa det på stengolv, det är fortfarande keramik.</p>
-          </details>
-          <details>
-            <summary>Kan jag ångra mitt köp?</summary>
-            <p>Ja, du har 14 dagars ångerrätt. Allt om returer och reklamationer står i våra <a href="kopvillkor.html">köpvillkor</a>.</p>
-          </details>
+    <section class="om" id="om-oss" aria-labelledby="om-rubrik">
+      <div class="inre">
+        <h2 id="om-rubrik" class="litet-overord">Om oss</h2>
+        <p class="om__text">Vi är fyra tjejer från Mora som driver Artera som UF-företag. Allt här har vi gjort själva, från lerklumpen till glasyren. Förut sålde vi på julmarknaden och i DM. Nu finns vi här också.</p>
+        <a class="lank" href="https://www.instagram.com/arterauf/" rel="noopener">Följ oss på Instagram, @arterauf</a>
+      </div>
+    </section>
+
+    <section class="fragor" id="fragor" aria-labelledby="fragor-rubrik">
+      <div class="inre fragor__inre">
+        <h2 id="fragor-rubrik">Bra att veta.</h2>
+        <div class="fragelista">
+          <details><summary>När kommer paketet?</summary><p>Vi skickar inom 2 vardagar efter att du betalat, med PostNord. Frakten kostar 39 kr per beställning, hur mycket du än köper.</p></details>
+          <details><summary>Hur betalar jag?</summary><p>Med kort, Klarna eller Swish i Stripes kassa. Vi ser aldrig dina kortuppgifter.</p></details>
+          <details><summary>Kan jag ångra mig?</summary><p>Ja, du har 14 dagars ångerrätt från att du fått paketet. Läs mer i <a href="/kopvillkor">köpvillkoren</a>.</p></details>
+          <details><summary>Hur sköter jag skålen och ljusstaken?</summary><p>Torka av dem med en fuktig trasa. Använd skålen till smycken, nycklar och andra småsaker, inte till mat. Låt aldrig ett tänt ljus stå utan uppsikt.</p></details>
+          <details><summary>Om något går sönder i frakten?</summary><p>Skicka en bild till oss så löser vi det. Du har tre års reklamationsrätt.</p></details>
+          <details><summary>Kan jag beställa en annan färg?</summary><p>Skriv till oss, så berättar vi vad vi kan göra.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="kontakt" id="kontakt">
-      <div class="wrap kontakt__grid">
+    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-rubrik">
+      <div class="inre kontakt__inre">
         <div class="kontakt__text">
-          <h2>Kontakt</h2>
-          <p>Har du en fråga om ett fat eller en beställning? Skriv här så svarar vi så snart vi kan. Du når oss också på Instagram, <a href="https://www.instagram.com/arterauf/" rel="noopener">@arterauf</a>.</p>
+          <h2 id="kontakt-rubrik">Skriv <span>till oss.</span></h2>
+          <p>Frågor om en beställning, eller vill du ha något särskilt? Vi svarar så snart vi kan.</p>
         </div>
-        <!-- Web3Forms: byt DIN-WEB3FORMS-NYCKEL och domänen i redirect -->
-        <form class="form" method="POST" action="https://api.web3forms.com/submit">
+        <form class="formular" method="POST" action="https://api.web3forms.com/submit">
           <input type="hidden" name="access_key" value="DIN-WEB3FORMS-NYCKEL">
-          <input type="hidden" name="subject" value="Nytt meddelande från arterauf-sidan">
-          <input type="hidden" name="from_name" value="Artera UF hemsida">
-          <input type="hidden" name="redirect" value="https://DOMAN.SE/tack.html">
-          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
-          <label>Namn<input type="text" name="namn" autocomplete="name" required></label>
+          <input type="hidden" name="subject" value="Nytt meddelande från arterauf">
+          <input type="hidden" name="redirect" value="https://arterauf.2w5gpvjy65.workers.dev/tack">
+          <input type="checkbox" name="botcheck" class="dold" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Namn<input type="text" name="name" autocomplete="name" required></label>
           <label>Mejl<input type="email" name="email" autocomplete="email" required></label>
-          <label>Meddelande<textarea name="meddelande" rows="5" required></textarea></label>
-          <button type="submit" class="btn">Skicka meddelandet</button>
+          <label>Meddelande<textarea name="message" rows="5" required></textarea></label>
+          <button class="knapp" type="submit">Skicka <svg class="knapp__pil" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <p class="footer__brand">Artera UF, Mora</p>
-      <ul class="footer__links">
-        <li><a href="kopvillkor.html">Köpvillkor</a></li>
-        <li><a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a></li>
-        <li>© <span id="year">2026</span></li>
-      </ul>
-      <p class="footer__credit">Sidan är byggd av <a href="https://elevorauf.se" rel="noopener">Elevora UF</a></p>
+  <footer class="fot">
+    <div class="fot__inre">
+      <div class="fot__topp">
+        <p class="fot__rad">Handgjord keramik<br>från Mora.</p>
+        <nav class="fot__lankar" aria-label="Sidfot">
+          <a href="/#butik">Butik</a>
+          <a href="/#sa-gor-vi">Så gör vi</a>
+          <a href="/#om-oss">Om oss</a>
+          <a href="/#kontakt">Kontakt</a>
+          <a href="/kopvillkor">Köpvillkor</a>
+          <a href="https://www.instagram.com/arterauf/" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+      <p class="fot__ord" aria-hidden="true">Artera</p>
+      <div class="fot__botten">
+        <p>Artera UF · Ung Företagsamhet · Mora · © <span id="ar">2026</span></p>
+        <p>Sidan är gjord av <a href="https://elevorauf.se" rel="noopener">Elevora UF</a></p>
+      </div>
     </div>
   </footer>
 
-  <script src="js/main.js?v=10"></script>
-  <script type="module" src="js/butik.js?v=10"></script>
-  <script type="module" src="js/fat3d.js?v=10"></script>
+  <script type="module" src="/js/main.js?v=23"></script>
+  <script type="module" src="/js/butik.js?v=23"></script>
 </body>
 </html>
